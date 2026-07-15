@@ -1,0 +1,86 @@
+.producto-card {
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: border-color 0.15s;
+}
+
+.producto-card:hover {
+    border-color: #0ea5e9;
+}
+
+.producto-card.sin-stock {
+    opacity: 0.5;
+}
+
+.producto-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.producto-card-categoria {
+    font-size: 11px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.producto-card-nombre {
+    font-size: 13px;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.4;
+}
+
+.producto-card-precio {
+    font-size: 15px;
+    font-weight: 600;
+    color: #0ea5e9;
+}
+
+.producto-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.producto-card-stock {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.stock-bajo-text {
+    color: #f59e0b;
+    font-weight: 500;
+}
+
+.sin-stock-text {
+    color: #ef4444;
+    font-weight: 500;
+}
+
+.producto-card-btn {
+    background-color: #0ea5e9;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
+    cursor:pointer;
+    transition: background-color 0.15s;
+}
+
+.producto-card-btn:hover {
+    background-color: #0284c7;
+}
+
+.producto-card-btn:disabled {
+    background-color: #cbd5e1;
+    cursor: not-allowed;
+}

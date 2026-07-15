@@ -1,0 +1,14 @@
+.venta-page {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    height: calc(100vh - 56px);
+}
+
+.venta-page-izquierda {
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.venta-page-derecha {
+  height: 100%;
+}

@@ -1,0 +1,77 @@
+.item-factura {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  background-color: white;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+
+.item-factura-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.item-factura-nombre {
+  font-size: 12px;
+  font-weight: 500;
+  color: #1e293b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-factura-precio-unit {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.item-factura-controles {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.item-factura-controles button {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+  background-color: white;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.item-factura-controles span {
+  font-size: 12px;
+  font-weight: 500;
+  min-width: 16px;
+  text-align: center;
+}
+
+.item-factura-subtotal {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e293b;
+  min-width: 55px;
+  text-align: right;
+}
+
+.item-factura-eliminar {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  opacity: 0.5;
+}
+
+.item-factura-eliminar:hover {
+  opacity: 1;
+}
