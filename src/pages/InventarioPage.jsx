@@ -1,9 +1,11 @@
+import ListaProductos from '../components/inventario/ListaProductos'
+
 const InventarioPage = () => {
   return (
-    <div>
-      <h1>Inventario</h1>
+    <div className="inventario">
+      <ListaProductos />
     </div>
   )
 }
 
-export default InventarioPage
+export default InventarioPage;

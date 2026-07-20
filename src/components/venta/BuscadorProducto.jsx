@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import useVentaStore from '../../store/useVentaStore'
+import useProductoStore from '../../store/useProductoStore'
 import ProductoCard from './ProductoCard'
 import './BuscadorProducto.css'
 
 const BuscadorProducto = () => {
-    const { productos } = useVentaStore()
+    const { productos } = useProductoStore()
 
     const [busqueda, setBusqueda] = useState('')
     const [categoriaActiva, setCategoriaActiva] = useState('Todos')

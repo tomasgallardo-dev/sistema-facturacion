@@ -1,10 +1,8 @@
 import { create } from "zustand";
-import productosIniciales from "../data/productosIniciales";
 import clientesIniciales from "../data/clientesIniciales";
 
 const useVentaStore = create((set) => ({
   //Estado
-  productos: productosIniciales,
   clientes: clientesIniciales,
   items: [],
   cliente: null,
