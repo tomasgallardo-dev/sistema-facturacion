@@ -1,0 +1,61 @@
+.form-producto {
+    padding: 10px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    gap: 16px;
+}
+
+.form-producto h3 {
+    font-size:15px;
+    font-weight: 500;
+    color: #1e293b;
+    margin-bottom: 16px;
+}
+
+.form-producto input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #f1f5f9;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #1e293b;
+    margin-bottom: 8px;
+    background-color: #f8fafc;
+    outline: none;
+}
+
+.form-producto input:focus {
+    border-color: #0ea5e9;
+    background-color: white;
+}
+
+.form-producto input::placeholder {
+    color: #94a3b8;
+}
+
+.form-producto-acciones {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.btn-cancelar {
+    padding:6px 16px;
+    background-color:white;
+    border:1px solid #f1f5f9 ;
+    border-radius:6px;
+    font-size:13px;
+    color:#64748b;
+    cursor:pointer;
+}
+
+.btn-confirmar {
+    padding:6px 16px;
+    background-color: #0ea5e9;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    color: white;
+    cursor: pointer;
+}

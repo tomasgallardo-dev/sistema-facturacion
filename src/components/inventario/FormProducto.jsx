@@ -11,9 +11,9 @@ const FormProducto = ({ producto, onCerrar }) => {
     const [form, setForm] = useState (
         producto || {
             nombre: '',
-            precio: 0,
+            precio: '',
             categoria: '',
-            stock: 0,
+            stock: '',
             codigo: ''
         }
     )
@@ -46,31 +46,42 @@ const FormProducto = ({ producto, onCerrar }) => {
                 name='nombre'
                 value={form.nombre}
                 onChange={handleForm}
+                placeholder='Nombre del producto'
             />
             <input 
                 name='precio'
                 value={form.precio}
                 onChange={handleForm}
+                placeholder='Precio' 
+                type='number'
             />
             <input 
                 name='categoria'
                 value={form.categoria}
                 onChange={handleForm}
+                placeholder='Categoria'
             />
             <input 
                 name='stock'
                 value={form.stock}
                 onChange={handleForm}
+                placeholder='Stock'
+                type='number'
             />
             <input 
                 name='codigo'
                 value={form.codigo}
                 onChange={handleForm}
+                placeholder='Codigo de barras'
             />
-            <button onClick={onCerrar}>Cancelar</button>
-                <button onClick={handleConfirmar}>
+            <div className="form-producto-acciones">
+                    <button className="btn-cancelar" onClick={onCerrar}>
+                    Cancelar
+                    </button>
+                <button className="btn-confirmar" onClick={handleConfirmar}>
                     {esEdicion ? 'Guardar cambios' : 'Crear producto'}
                 </button>
+            </div>
         </div>
     )
 }
