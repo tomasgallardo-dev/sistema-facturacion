@@ -4,7 +4,7 @@ import './FormProducto.css'
 
 const FormProducto = ({ producto, onCerrar }) => {
     //modo edicion o creacion
-    const esEdicion = producto !== undefined
+    const esEdicion = !!producto
     //acciones del store
     const { agregarProducto, editarProducto } = useProductoStore()
     //estado del form
