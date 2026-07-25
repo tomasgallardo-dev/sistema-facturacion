@@ -1,39 +1,80 @@
 import useProductoStore from "../../store/useProductoStore";
-import './ListaProductos.css'
-
+import "./ListaProductos.css";
+import { useState } from "react";
+import FormProducto from "./FormProducto";
 
 const ListaProductos = () => {
-    const { productos } = useProductoStore()
+const { productos, eliminarProducto } = useProductoStore();
+
+const [mostrarForm, setMostrarForm] = useState(false);
+const [productoEditar, setProductoEditar] = useState(null);
+
     return (
         <div className="tablaproductos">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Nombre</th>
-                        <th>Categoria</th>
-                        <th>Precio</th>
-                        <th>Stock</th>
-                        <th>Acciones</th>
+            <button
+                onClick={() => {
+                setProductoEditar(null);
+                setMostrarForm(true);
+                }}
+            >
+                + Nuevo producto
+            </button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Categoria</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {productos.map((producto) => (
+                    <tr key={producto.id}>
+                        <td>{producto.nombre}</td>
+                        <td>{producto.categoria}</td>
+                        <td>${producto.precio.toLocaleString("es-AR")}</td>
+                        <td>
+                        {producto.stock === 0 && (
+                            <span className="sin-stock">🔴 Sin stock</span>
+                        )}
+                        {producto.stock > 0 && producto.stock <= 3 && (
+                            <span className="stock-bajo">⚠️ {producto.stock}</span>
+                        )}
+                        {producto.stock > 3 && producto.stock}
+                        </td>
+                        <td>
+                            <button
+                                className="btn-editar"
+                                onClick={() => {
+                                setProductoEditar(producto);
+                                setMostrarForm(true);
+                                }}
+                            >
+                            ✏️
+                            </button>
+                            <button
+                                className="btn-eliminar"
+                                onClick={() => eliminarProducto(producto.id)}
+                            >
+                            🗑
+                            </button>
+                        </td>
                     </tr>
-                </thead>
-                <tbody>
-                    {productos.map((producto) => (
-                        <tr key={producto.id}>
-                            <td>{producto.nombre}</td>
-                            <td>{producto.categoria}</td>
-                            <td>${producto.precio.toLocaleString('es-AR')}</td>
-                            <td>{producto.stock}</td>
-                            <td>
-                                {producto.stock === 0 && '🔴🔴 Sin stock'}
-                                {producto.stock > 0 && producto.stock <= 3 && `⚠️ ${producto.stock}`}
-                                {producto.stock > 3 && producto.stock}
-                            </td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+                ))}
+            </tbody>
+        </table>
+
+                {mostrarForm && (
+                    <FormProducto
+                        producto={productoEditar}
+                        onCerrar={() => setMostrarForm(false)}
+                    />
+                )}
         </div>
-    )
-}
+    );
+};
 
 export default ListaProductos;
