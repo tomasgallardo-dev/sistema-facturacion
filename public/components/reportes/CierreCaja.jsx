@@ -6,7 +6,7 @@
 //   - Botón para "cerrar la caja" (reinicia el contador y muestra resumen).
 
 import { useState } from 'react'
-import useReportes from '../../hooks/useReportes'
+import useReportes from '../../../src/hooks/useReportes'
 import './CierreCaja.css'
 
 // Etiquetas legibles para los medios de pago

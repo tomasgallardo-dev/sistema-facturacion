@@ -1,6 +1,6 @@
-import BuscadorProducto from '../components/venta/BuscadorProducto'
-import FormCliente from '../components/venta/FormCliente'
-import PanelFactura from '../components/factura/PanelFactura'
+import BuscadorProducto from '../../public/components/venta/BuscadorProducto'
+import FormCliente from '../../public/components/venta/FormCliente'
+import PanelFactura from '../../public/components/factura/PanelFactura'
 import './VentaPage.css'
 
 const VentaPage = () => {

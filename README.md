@@ -31,15 +31,17 @@ Sistema de facturación completo desarrollado con **React + Vite**, que permite 
 ## 🗂️ Estructura del proyecto
 
 ```
+public/
+└── components/        # Componentes React
+    ├── clientes/      # Lista y formulario de clientes
+    ├── factura/       # Panel, items, modal y PDF de factura
+    ├── inventario/    # Productos, alertas de stock y proveedores
+    ├── layout/        # Header y Sidebar
+    ├── reportes/      # Dashboard, gráfico, cierre de caja, exportación
+    ├── ui/            # Componentes UI reutilizables
+    └── venta/         # Buscador, tarjeta de producto, cliente, pago
 src/
-├── components/
-│   ├── clientes/      # Lista y formulario de clientes
-│   ├── factura/       # Panel, items, modal y PDF de factura
-│   ├── inventario/    # Productos, alertas de stock y proveedores
-│   ├── layout/        # Header y Sidebar
-│   ├── reportes/      # Dashboard, gráfico, cierre de caja, exportación
-│   ├── ui/            # Componentes UI reutilizables
-│   └── venta/         # Buscador, tarjeta de producto, cliente, pago
+├── App.jsx            # Componente principal con rutas
 ├── data/              # Datos iniciales de productos y clientes
 ├── hooks/             # useFactura, useStock, useReportes
 ├── pages/             # Venta, Clientes, Inventario, Reportes

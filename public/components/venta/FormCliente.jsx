@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import useVentaStore from '../../store/useVentaStore';
-import useClienteStore from '../../store/useClienteStore';
+import useVentaStore from '../../../src/store/useVentaStore';
+import useClienteStore from '../../../src/store/useClienteStore';
 import './FormCliente.css';
 
 const FormCliente = () => {

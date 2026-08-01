@@ -7,7 +7,7 @@
 //   - Ticket promedio.
 // Además muestra el desglose por medio de pago.
 
-import useReportes from '../../hooks/useReportes'
+import useReportes from '../../../src/hooks/useReportes'
 import Badge from '../ui/Badge'
 import './Dashboard.css'
 

@@ -1,4 +1,4 @@
-import useProductoStore from '../../store/useProductoStore'
+import useProductoStore from '../../../src/store/useProductoStore'
 import './AlertaStockBajo.css'
 
 const AlertaStockBajo = () => {

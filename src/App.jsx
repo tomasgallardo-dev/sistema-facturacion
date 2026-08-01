@@ -16,8 +16,8 @@ import VentaPage from './pages/VentaPage'
 import ClientesPage from './pages/ClientesPage'
 import InventarioPage from './pages/InventarioPage'
 import ReportesPage from './pages/ReportesPage'
-import Header from './components/layout/Header'
-import Sidebar from './components/layout/Sidebar'
+import Header from '../public/components/layout/Header'
+import Sidebar from '../public/components/layout/Sidebar'
 import './App.css'
 
 function App () {

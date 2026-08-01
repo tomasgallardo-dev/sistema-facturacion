@@ -1,4 +1,4 @@
-import useVentaStore from '../../store/useVentaStore'
+import useVentaStore from '../../../src/store/useVentaStore'
 import './ItemFactura.css'
 
 const ItemFactura = ({item}) => {

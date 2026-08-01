@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import useProductoStore from '../../store/useProductoStore'
+import useProductoStore from '../../../src/store/useProductoStore'
 import ProductoCard from './ProductoCard'
 import './BuscadorProducto.css'
 

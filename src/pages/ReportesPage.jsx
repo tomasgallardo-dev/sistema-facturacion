@@ -3,10 +3,10 @@
 // Muestra el dashboard con métricas, el gráfico de ventas por día,
 // el cierre de caja y la exportación a Excel.
 
-import Dashboard from '../components/reportes/Dashboard'
-import GraficoVentas from '../components/reportes/GraficoVentas'
-import CierreCaja from '../components/reportes/CierreCaja'
-import ExportarExcel from '../components/reportes/ExportarExcel'
+import Dashboard from '../../public/components/reportes/Dashboard'
+import GraficoVentas from '../../public/components/reportes/GraficoVentas'
+import CierreCaja from '../../public/components/reportes/CierreCaja'
+import ExportarExcel from '../../public/components/reportes/ExportarExcel'
 import useReportes from '../hooks/useReportes'
 import './ReportesPage.css'
 

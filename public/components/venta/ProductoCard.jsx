@@ -1,4 +1,4 @@
-import useVentaStore from '../../store/useVentaStore'
+import useVentaStore from '../../../src/store/useVentaStore'
 import './ProductoCard.css'
 
 const ProductoCard = ({ producto }) => {

@@ -3,7 +3,7 @@
 // Incluye acciones de editar y eliminar, y un botón para crear un cliente nuevo.
 // Recibe "onNuevo" (para abrir el form de alta) y "onEditar" (para editar).
 
-import useClienteStore from '../../store/useClienteStore'
+import useClienteStore from '../../../src/store/useClienteStore'
 import './ListaClientes.css'
 
 const ListaClientes = ({ onNuevo, onEditar }) => {

@@ -10,12 +10,12 @@
 //   4. Se abre el modal con la factura generada.
 
 import { useState } from "react";
-import useVentaStore from "../../store/useVentaStore";
-import useVentasStore from "../../store/useVentasStore";
-import useReporteStore from "../../store/useReporteStore";
-import useFactura from "../../hooks/useFactura";
-import useStock from "../../hooks/useStock";
-import calcularTotales from "../../utils/calcularTotales";
+import useVentaStore from "../../../src/store/useVentaStore";
+import useVentasStore from "../../../src/store/useVentasStore";
+import useReporteStore from "../../../src/store/useReporteStore";
+import useFactura from "../../../src/hooks/useFactura";
+import useStock from "../../../src/hooks/useStock";
+import calcularTotales from "../../../src/utils/calcularTotales";
 import ItemFactura from "./ItemFactura";
 import ModalFacturaFinal from "./ModalFacturaFinal";
 import SelectorPago from "../venta/SelectorPago";

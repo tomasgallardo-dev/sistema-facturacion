@@ -3,8 +3,8 @@
 // Muestra la lista de clientes y permite crear/editar mediante un modal.
 
 import { useState } from 'react'
-import ListaClientes from '../components/clientes/ListaClientes'
-import FormNuevoCliente from '../components/clientes/FormNuevoCliente'
+import ListaClientes from '../../public/components/clientes/ListaClientes'
+import FormNuevoCliente from '../../public/components/clientes/FormNuevoCliente'
 
 const ClientesPage = () => {
   // Controla si el modal está abierto
