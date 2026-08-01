@@ -1,3 +1,7 @@
+// FacturaPDF.jsx
+// Componente que genera el documento PDF de la factura usando @react-pdf/renderer.
+// Recibe un objeto "factura" con: numero, fecha, items, cliente, totales, empresa.
+
 import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
 
 const styles = StyleSheet.create({
@@ -141,6 +145,14 @@ const styles = StyleSheet.create({
     fontSize: 9,
     color: "#16a34a",
   },
+  // Medio de pago
+  pagoSection: {
+    marginBottom: 20,
+  },
+  pagoTexto: {
+    fontSize: 9,
+    color: "#64748b",
+  },
   // Pie de página
   footer: {
     position: "absolute",
@@ -156,9 +168,16 @@ const styles = StyleSheet.create({
   },
 });
 
-const FacturaPDF = ({ items, cliente, totales }) => {
-  const fecha = new Date().toLocaleDateString('es-AR')
-  const numero = String(Date.now()).slice(-6)
+// Etiquetas legibles para los medios de pago
+const MEDIO_PAGO_LABELS = {
+  efectivo: 'Efectivo',
+  tarjeta: 'Tarjeta',
+  transferencia: 'Transferencia',
+}
+
+const FacturaPDF = ({ factura }) => {
+  // Extraemos todos los datos desde el objeto factura
+  const { numero, fecha, items, cliente, totales, empresa, medioPago } = factura
 
   return (
     <Document>
@@ -167,19 +186,19 @@ const FacturaPDF = ({ items, cliente, totales }) => {
         {/* Encabezado */}
         <View style={styles.header}>
           <View>
-            <Text style={styles.empresa}>Supermercado JS</Text>
+            <Text style={styles.empresa}>{empresa?.nombre || 'Supermercado JS'}</Text>
             <Text style={styles.empresaSubtitulo}>
-              CUIT: 30-12345678-9
+              CUIT: {empresa?.cuit || '30-12345678-9'}
             </Text>
             <Text style={styles.empresaSubtitulo}>
-              Corrientes, Argentina
+              {empresa?.direccion || 'Corrientes, Argentina'}
             </Text>
           </View>
           <View style={styles.facturaInfo}>
             <Text style={styles.facturaTipo}>
               {cliente?.tipoComprobante || 'Factura B'}
             </Text>
-            <Text style={styles.facturaNum}>N° 0001-{numero}</Text>
+            <Text style={styles.facturaNum}>N° {numero}</Text>
             <Text style={styles.facturaNum}>Fecha: {fecha}</Text>
           </View>
         </View>
@@ -236,6 +255,13 @@ const FacturaPDF = ({ items, cliente, totales }) => {
           ))}
         </View>
 
+        {/* Medio de pago */}
+        <View style={styles.pagoSection}>
+          <Text style={styles.pagoTexto}>
+            Medio de pago: {MEDIO_PAGO_LABELS[medioPago] || medioPago || 'Efectivo'}
+          </Text>
+        </View>
+
         {/* Totales */}
         <View style={styles.totalesSection}>
           <View style={styles.totalRow}>
@@ -266,7 +292,7 @@ const FacturaPDF = ({ items, cliente, totales }) => {
 
         {/* Pie */}
         <Text style={styles.footer}>
-          Supermercado JS — Corrientes, Argentina —
+          {empresa?.nombre || 'Supermercado JS'} — Corrientes, Argentina —
           Este comprobante no tiene validez fiscal
         </Text>
 
@@ -276,3 +302,4 @@ const FacturaPDF = ({ items, cliente, totales }) => {
 }
 
 export default FacturaPDF
+

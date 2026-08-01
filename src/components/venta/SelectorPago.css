@@ -1,0 +1,45 @@
+/* SelectorPago.css - Estilos del selector de medio de pago */
+
+.selector-pago {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.selector-pago-titulo {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.selector-pago-opciones {
+  display: flex;
+  gap: 6px;
+}
+
+.selector-pago-btn {
+  flex: 1;
+  padding: 8px 6px;
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.selector-pago-btn:hover {
+  border-color: #0ea5e9;
+  color: #0ea5e9;
+}
+
+.selector-pago-btn.activo {
+  background-color: #0ea5e9;
+  border-color: #0ea5e9;
+  color: white;
+  font-weight: 500;
+}
+

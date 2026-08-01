@@ -1,9 +1,14 @@
 import { useState } from 'react';
 import useVentaStore from '../../store/useVentaStore';
+import useClienteStore from '../../store/useClienteStore';
 import './FormCliente.css';
 
 const FormCliente = () => {
-    const { clientes, cliente, setCliente } = useVentaStore()
+    // El cliente seleccionado y su setter vienen del store de venta actual
+    const { cliente, setCliente } = useVentaStore()
+    // El catálogo de clientes (maestro) viene de useClienteStore
+    // Así los clientes creados en la página "Clientes" aparecen acá
+    const { clientes, agregarCliente } = useClienteStore()
 
     const [modoNuevo, setModoNuevo] = useState(false)
     const [nuevoCliente, setNuevoCliente] = useState({
@@ -29,10 +34,14 @@ const FormCliente = () => {
 
     const handleConfirmarNuevo = () => {
         if (!nuevoCliente.nombre) return
-        setCliente({
+        // Guardamos el cliente en el catálogo maestro
+        const clienteCreado = {
             ...nuevoCliente,
             id: Date.now(),
-        })
+        }
+        agregarCliente(clienteCreado)
+        // Y lo seleccionamos para la venta actual
+        setCliente(clienteCreado)
         setModoNuevo(false)
     }
 

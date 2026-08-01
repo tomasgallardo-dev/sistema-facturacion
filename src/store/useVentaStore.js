@@ -6,6 +6,8 @@ const useVentaStore = create((set) => ({
   clientes: clientesIniciales,
   items: [],
   cliente: null,
+  // Medio de pago seleccionado para la venta actual
+  medioPago: 'efectivo',
 
   //Agregar producto al carrito
   //Si el producto ya existe, suma la cantidad
@@ -56,8 +58,11 @@ const useVentaStore = create((set) => ({
   //Guardar clientes seleccionado
   setCliente: (cliente) => set({ cliente }),
 
+  //Guardar el medio de pago seleccionado
+  setMedioPago: (medioPago) => set({ medioPago }),
+
   //limpiar todo al terminar la venta
-  limpiarVenta: () => set({ items: [], cliente: null }),
+  limpiarVenta: () => set({ items: [], cliente: null, medioPago: 'efectivo' }),
 }));
 
 export default useVentaStore;
