@@ -1,0 +1,21 @@
+/* ReportesPage.css - Estilos de la página de reportes */
+
+.reportes-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+
+.reportes-grid-inferior {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .reportes-grid-inferior {
+    grid-template-columns: 1fr;
+  }
+}
+

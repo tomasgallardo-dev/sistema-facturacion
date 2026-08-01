@@ -1,0 +1,93 @@
+/* GraficoVentas.css - Estilos del gráfico de ventas por día */
+
+.grafico-ventas {
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.grafico-ventas h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 16px;
+}
+
+.grafico-vacio {
+  text-align: center;
+  padding: 30px 20px;
+  color: #94a3b8;
+  font-size: 14px;
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+/* Contenedor de las barras */
+.grafico-barras {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  height: 200px;
+  padding: 0 8px;
+  overflow-x: auto;
+}
+
+/* Columna individual (barra + etiqueta) */
+.grafico-columna {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-width: 70px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+/* Contenedor de la barra (altura completa) */
+.grafico-barra-wrap {
+  width: 100%;
+  max-width: 48px;
+  height: 160px;
+  display: flex;
+  align-items: flex-end;
+  background-color: #f8fafc;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Barra con altura proporcional */
+.grafico-barra {
+  width: 100%;
+  background: linear-gradient(180deg, #0ea5e9, #0369a1);
+  border-radius: 6px 6px 0 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  transition: height 0.3s ease;
+}
+
+.grafico-barra-valor {
+  font-size: 10px;
+  font-weight: 600;
+  color: white;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+.grafico-barra-fecha {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 6px;
+  text-align: center;
+}
+
+.grafico-barra-cantidad {
+  font-size: 10px;
+  color: #94a3b8;
+  margin-top: 2px;
+  text-align: center;
+}
+
