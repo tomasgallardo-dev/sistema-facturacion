@@ -1,0 +1,207 @@
+/* ui.css - Estilos compartidos de los componentes UI reutilizables */
+
+/* ========== BUTTON (Button.jsx) ========== */
+
+.ui-btn {
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ui-btn:disabled {
+  background-color: #cbd5e1;
+  color: #f1f5f9;
+  cursor: not-allowed;
+}
+
+/* Variantes */
+.ui-btn-primario {
+  background-color: #0ea5e9;
+  color: white;
+}
+
+.ui-btn-primario:hover:not(:disabled) {
+  background-color: #0284c7;
+}
+
+.ui-btn-secundario {
+  background-color: white;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+}
+
+.ui-btn-secundario:hover:not(:disabled) {
+  border-color: #0ea5e9;
+  color: #0ea5e9;
+}
+
+.ui-btn-peligro {
+  background-color: #ef4444;
+  color: white;
+}
+
+.ui-btn-peligro:hover:not(:disabled) {
+  background-color: #dc2626;
+}
+
+.ui-btn-exito {
+  background-color: #16a34a;
+  color: white;
+}
+
+.ui-btn-exito:hover:not(:disabled) {
+  background-color: #15803d;
+}
+
+/* Tamaños */
+.ui-btn-pequeno {
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+.ui-btn-mediano {
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+.ui-btn-grande {
+  padding: 11px 20px;
+  font-size: 15px;
+}
+
+/* ========== INPUT (Input.jsx) ========== */
+
+.ui-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ui-input-label {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.ui-input-requerido {
+  color: #ef4444;
+}
+
+.ui-input {
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #1e293b;
+  outline: none;
+  background-color: #f8fafc;
+}
+
+.ui-input:focus {
+  border-color: #0ea5e9;
+  background-color: white;
+}
+
+.ui-input::placeholder {
+  color: #94a3b8;
+}
+
+/* ========== MODAL (Modal.jsx) ========== */
+
+.ui-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.ui-modal {
+  background-color: white;
+  border-radius: 12px;
+  width: 100%;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.ui-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.ui-modal-titulo {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+}
+
+.ui-modal-cerrar {
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.ui-modal-cerrar:hover {
+  color: #1e293b;
+}
+
+.ui-modal-body {
+  padding: 20px;
+}
+
+/* ========== BADGE (Badge.jsx) ========== */
+
+.ui-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.ui-badge-info {
+  background-color: #f0f9ff;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+
+.ui-badge-exito {
+  background-color: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.ui-badge-alerta {
+  background-color: #fefce8;
+  color: #854d0e;
+  border: 1px solid #fef08a;
+}
+
+.ui-badge-peligro {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.ui-badge-neutro {
+  background-color: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+}
+

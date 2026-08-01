@@ -1,16 +1,76 @@
-# React + Vite
+# 🧾 Sistema de Facturación
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Sistema de facturación completo desarrollado con **React + Vite**, que permite gestionar ventas, clientes, inventario, proveedores y reportes, con generación de facturas en PDF.
 
-Currently, two official plugins are available:
+## ✨ Características
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Fase 1 - Venta y Facturación
+- **Venta rápida**: buscador de productos por nombre o categoría.
+- **Carrito de compra**: agregar, restar y eliminar productos.
+- **Selección de cliente**: catálogo de clientes + alta rápida desde la venta.
+- **Medio de pago**: efectivo, tarjeta o transferencia.
+- **Cálculo automático**: subtotal, descuento 10%, IVA 21% y total.
+- **Factura PDF**: previsualización y descarga con `@react-pdf/renderer`.
+- **Número de factura**: generación secuencial (0001-XXXXXXXX).
 
-## React Compiler
+### Fase 2 - Inventario
+- **CRUD de productos**: alta, edición y eliminación.
+- **Alerta de stock bajo**: aviso visual de productos con stock ≤ 3.
+- **Descuento automático de stock** al finalizar cada venta.
+- **Proveedores**: CRUD completo de proveedores.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Fase 3 - Reportes
+- **Dashboard**: tarjetas con ingresos totales, ventas, items vendidos y ticket promedio.
+- **Gráfico de ventas por día**: barras con CSS puro.
+- **Cierre de caja**: resumen del día por medio de pago.
+- **Exportación a Excel**: descarga de CSV compatible con Excel.
 
-## Expanding the Oxlint configuration
+### UI Compartido
+- Componentes reutilizables: `Button`, `Input`, `Modal`, `Badge`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## 🗂️ Estructura del proyecto
+
+```
+src/
+├── components/
+│   ├── clientes/      # Lista y formulario de clientes
+│   ├── factura/       # Panel, items, modal y PDF de factura
+│   ├── inventario/    # Productos, alertas de stock y proveedores
+│   ├── layout/        # Header y Sidebar
+│   ├── reportes/      # Dashboard, gráfico, cierre de caja, exportación
+│   ├── ui/            # Componentes UI reutilizables
+│   └── venta/         # Buscador, tarjeta de producto, cliente, pago
+├── data/              # Datos iniciales de productos y clientes
+├── hooks/             # useFactura, useStock, useReportes
+├── pages/             # Venta, Clientes, Inventario, Reportes
+├── store/             # Stores de Zustand (venta, ventas, producto, cliente, reporte)
+└── utils/             # Utilidades (totales, moneda, número factura, excel)
+```
+
+## 🚀 Instalación y ejecución
+
+```bash
+# Instalar dependencias
+npm install
+
+# Ejecutar en modo desarrollo
+npm run dev
+
+# Compilar para producción
+npm run build
+
+# Ejecutar el linter
+npm run lint
+```
+
+## 🛠️ Stack tecnológico
+
+| Tecnología | Uso |
+|---|---|
+| **React 19** | Interfaz de usuario |
+| **Vite 8** | Bundler y servidor de desarrollo |
+| **Zustand** | Manejo de estado global |
+| **React Router 7** | Navegación entre páginas |
+| **@react-pdf/renderer** | Generación de facturas en PDF |
+| **Oxlint** | Linter |
+

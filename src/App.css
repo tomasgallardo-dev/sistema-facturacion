@@ -1,0 +1,24 @@
+/* App.css - Estilos generales del layout de la aplicación */
+
+/* Layout principal: sidebar + contenido */
+.app-layout {
+  display: flex;
+  height: calc(100vh - 56px);
+}
+
+/* Área de contenido donde se renderiza la página activa */
+.app-contenido {
+  flex: 1;
+  overflow-y: auto;
+  background-color: #f1f5f9;
+}
+
+/* Estilos comunes para las páginas */
+.clientes-page {
+  padding: 20px;
+}
+
+.inventario {
+  padding: 20px;
+}
+
