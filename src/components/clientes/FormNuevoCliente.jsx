@@ -1,14 +1,14 @@
 // FormNuevoCliente.jsx
 // Formulario para crear o editar un cliente.
-// - Si recibe "cliente" (objeto) -> modo edicion.
-// - Si recibe "cliente=null" -> modo alta.
+// - Si recibe "cliente" (objeto) → modo edición.
+// - Si recibe "cliente=null" → modo alta.
 // Al confirmar guarda en useClienteStore y avisa al padre con onCerrar().
 
 import { useState } from 'react'
 import useClienteStore from '../../../src/store/useClienteStore'
 import './FormNuevoCliente.css'
 
-// Estado inicial de un cliente vacio
+// Estado inicial de un cliente vacío
 const clienteVacio = {
   nombre: '',
   cuit: '',
@@ -18,7 +18,7 @@ const clienteVacio = {
 }
 
 const FormNuevoCliente = ({ cliente, onCerrar }) => {
-  // Si viene "cliente" es edicion, sino es alta
+  // Si viene "cliente" es edición, sino es alta
   const esEdicion = !!cliente
 
   const { agregarCliente, editarCliente } = useClienteStore()
@@ -26,7 +26,7 @@ const FormNuevoCliente = ({ cliente, onCerrar }) => {
   // Estado del formulario
   const [form, setForm] = useState(cliente || clienteVacio)
 
-  // Manejador generico de cambios en inputs/selects
+  // Manejador genérico de cambios en inputs/selects
   const handleCambio = (e) => {
     const { name, value } = e.target
     setForm((prev) => ({ ...prev, [name]: value }))
@@ -50,13 +50,13 @@ const FormNuevoCliente = ({ cliente, onCerrar }) => {
         <div className="form-cliente-modal-header">
           <h3>{esEdicion ? 'Editar cliente' : 'Nuevo cliente'}</h3>
           <button className="form-cliente-modal-cerrar" onClick={onCerrar}>
-            X
+            ✕
           </button>
         </div>
 
         <div className="form-cliente-modal-body">
           <div className="form-campo">
-            <label>Nombre / Razon social *</label>
+            <label>Nombre / Razón social *</label>
             <input
               type="text"
               name="nombre"
@@ -79,7 +79,7 @@ const FormNuevoCliente = ({ cliente, onCerrar }) => {
           </div>
 
           <div className="form-campo">
-            <label>Condicion IVA</label>
+            <label>Condición IVA</label>
             <select
               name="condicionIva"
               value={form.condicionIva}
@@ -106,7 +106,7 @@ const FormNuevoCliente = ({ cliente, onCerrar }) => {
           </div>
 
           <div className="form-campo">
-            <label>Direccion</label>
+            <label>Dirección</label>
             <input
               type="text"
               name="direccion"
@@ -134,4 +134,4 @@ const FormNuevoCliente = ({ cliente, onCerrar }) => {
   )
 }
 
-export default FormNuevoCliente
+export default FormNuevoCliente;
