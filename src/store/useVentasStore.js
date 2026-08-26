@@ -10,7 +10,8 @@ const useVentasStore = create((set) => ({
 
     agregarVenta: (venta) => set((state) => ({
         ventas: [...state.ventas, venta]
-    }))
+    })),
+    limpiarVentas: () => set ({ ventas: [] })
 }))
 
 export default useVentasStore;

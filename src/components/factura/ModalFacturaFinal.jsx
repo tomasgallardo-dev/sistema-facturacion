@@ -9,16 +9,12 @@ import { PDFDownloadLink, PDFViewer } from "@react-pdf/renderer";
 import FacturaPDF from "./FacturaPDF";
 import "./ModalFacturaFinal.css";
 
-const ModalFacturaFinal = ({ factura, onCerrar }) => {
-  const { numero } = factura
-
+const ModalFacturaFinal = ({ items, cliente, totales, onCerrar, medioPago }) => {
   return (
     <div className="modal-overlay">
       <div className="modal-contenido">
         <div className="modal-header">
           <h2>Factura generada</h2>
-          {/* Mostramos el número de factura generado */}
-          <span className="modal-factura-numero">N° {numero}</span>
           <button className="modal-cerrar" onClick={onCerrar}>
             ✕
           </button>
@@ -26,7 +22,7 @@ const ModalFacturaFinal = ({ factura, onCerrar }) => {
 
         <div className="modal-preview">
           <PDFViewer width="100%" height="100%" showToolbar={false}>
-            <FacturaPDF factura={factura} />
+            <FacturaPDF items={items} cliente={cliente} totales={totales} />
           </PDFViewer>
         </div>
 
@@ -35,8 +31,10 @@ const ModalFacturaFinal = ({ factura, onCerrar }) => {
             Cerrar
           </button>
           <PDFDownloadLink
-            document={<FacturaPDF factura={factura} />}
-            fileName={`factura-${numero.replace('/', '-')}.pdf`}
+            document={
+              <FacturaPDF items={items} cliente={cliente} totales={totales} />
+            }
+            fileName={`factura-${Date.now()}.pdf`}
             className="btn-descargar"
           >
             Descargar PDF
@@ -48,4 +46,3 @@ const ModalFacturaFinal = ({ factura, onCerrar }) => {
 };
 
 export default ModalFacturaFinal;
-

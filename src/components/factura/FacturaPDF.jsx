@@ -1,7 +1,3 @@
-// FacturaPDF.jsx
-// Componente que genera el documento PDF de la factura usando @react-pdf/renderer.
-// Recibe un objeto "factura" con: numero, fecha, items, cliente, totales, empresa.
-
 import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
 
 const styles = StyleSheet.create({
@@ -11,7 +7,6 @@ const styles = StyleSheet.create({
     fontFamily: "Helvetica",
     color: "#1e293b",
   },
-  //Encabezado
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -44,7 +39,6 @@ const styles = StyleSheet.create({
     color: "#64748b",
     marginBottom: 2,
   },
-  // Cliente
   clienteSection: {
     marginBottom: 20,
     padding: 12,
@@ -66,7 +60,6 @@ const styles = StyleSheet.create({
     color: "#64748b",
     marginBottom: 2,
   },
-  // Tabla
   tabla: {
     marginBottom: 20,
   },
@@ -98,12 +91,10 @@ const styles = StyleSheet.create({
     fontSize: 9,
     color: "#1e293b",
   },
-  // Columnas
   colProducto: { flex: 3 },
   colCantidad: { flex: 1, alignItems: "center" },
   colPrecio: { flex: 1, alignItems: "flex-end" },
   colSubtotal: { flex: 1, alignItems: "flex-end" },
-  // Totales
   totalesSection: {
     alignItems: "flex-end",
     marginBottom: 30,
@@ -145,7 +136,6 @@ const styles = StyleSheet.create({
     fontSize: 9,
     color: "#16a34a",
   },
-  // Medio de pago
   pagoSection: {
     marginBottom: 20,
   },
@@ -153,7 +143,6 @@ const styles = StyleSheet.create({
     fontSize: 9,
     color: "#64748b",
   },
-  // Pie de página
   footer: {
     position: "absolute",
     bottom: 30,
@@ -168,31 +157,25 @@ const styles = StyleSheet.create({
   },
 });
 
-// Etiquetas legibles para los medios de pago
 const MEDIO_PAGO_LABELS = {
   efectivo: 'Efectivo',
   tarjeta: 'Tarjeta',
   transferencia: 'Transferencia',
 }
 
-const FacturaPDF = ({ factura }) => {
-  // Extraemos todos los datos desde el objeto factura
-  const { numero, fecha, items, cliente, totales, empresa, medioPago } = factura
+const FacturaPDF = ({ items, cliente, totales, medioPago }) => {
+  const fecha = new Date().toLocaleDateString('es-AR')
+  const numero = String(Date.now()).slice(-6)
 
   return (
     <Document>
       <Page size="A4" style={styles.page}>
 
-        {/* Encabezado */}
         <View style={styles.header}>
           <View>
-            <Text style={styles.empresa}>{empresa?.nombre || 'Supermercado JS'}</Text>
-            <Text style={styles.empresaSubtitulo}>
-              CUIT: {empresa?.cuit || '30-12345678-9'}
-            </Text>
-            <Text style={styles.empresaSubtitulo}>
-              {empresa?.direccion || 'Corrientes, Argentina'}
-            </Text>
+            <Text style={styles.empresa}>Supermercado JS</Text>
+            <Text style={styles.empresaSubtitulo}>CUIT: 30-12345678-9</Text>
+            <Text style={styles.empresaSubtitulo}>Corrientes, Argentina</Text>
           </View>
           <View style={styles.facturaInfo}>
             <Text style={styles.facturaTipo}>
@@ -203,7 +186,6 @@ const FacturaPDF = ({ factura }) => {
           </View>
         </View>
 
-        {/* Cliente */}
         <View style={styles.clienteSection}>
           <Text style={styles.clienteTitulo}>Datos del cliente</Text>
           <Text style={styles.clienteNombre}>
@@ -217,7 +199,6 @@ const FacturaPDF = ({ factura }) => {
           </Text>
         </View>
 
-        {/* Tabla de productos */}
         <View style={styles.tabla}>
           <View style={styles.tablaHeader}>
             <Text style={[styles.tablaHeaderText, styles.colProducto]}>
@@ -255,14 +236,12 @@ const FacturaPDF = ({ factura }) => {
           ))}
         </View>
 
-        {/* Medio de pago */}
         <View style={styles.pagoSection}>
           <Text style={styles.pagoTexto}>
             Medio de pago: {MEDIO_PAGO_LABELS[medioPago] || medioPago || 'Efectivo'}
           </Text>
         </View>
 
-        {/* Totales */}
         <View style={styles.totalesSection}>
           <View style={styles.totalRow}>
             <Text style={styles.totalLabel}>Subtotal</Text>
@@ -290,9 +269,8 @@ const FacturaPDF = ({ factura }) => {
           </View>
         </View>
 
-        {/* Pie */}
         <Text style={styles.footer}>
-          {empresa?.nombre || 'Supermercado JS'} — Corrientes, Argentina —
+          Supermercado JS — Corrientes, Argentina —
           Este comprobante no tiene validez fiscal
         </Text>
 
@@ -302,4 +280,3 @@ const FacturaPDF = ({ factura }) => {
 }
 
 export default FacturaPDF
-

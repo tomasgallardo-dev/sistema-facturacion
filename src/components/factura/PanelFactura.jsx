@@ -110,6 +110,7 @@ const PanelFactura = () => {
           items={items}
           cliente={cliente}
           totales={totales}
+          medioPago={medioPago}
           onCerrar={handleCerrarModal}
         />
       )}
