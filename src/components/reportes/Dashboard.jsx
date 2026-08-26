@@ -9,6 +9,7 @@
 
 import useVentasStore from "../../store/useVentasStore";
 import "./Dashboard.css";
+import { exportarVentasCSV } from "../../utils/exportarExcel";
 
 const Dashboard = () => {
   const { ventas, limpiarVentas } = useVentasStore();
@@ -155,6 +156,9 @@ const Dashboard = () => {
         <p>Total del dia: ${totalIngresos.toLocaleString("es-AR")}</p>
         <p>Ventas: {totalVentas}</p>
         <button onClick={handleCerrarCaja}>Cerrar caja</button>
+        <button onClick={() => exportarVentasCSV(ventas)}>
+          📊 Exportar a Excel
+        </button>
       </div>
     </div>
   );
