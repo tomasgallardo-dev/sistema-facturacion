@@ -40,17 +40,9 @@ const FormCliente = () => {
         }));
     };
 
-    const handleConfirmarNuevo = () => {
+    const handleConfirmarNuevo = async () => {
         if (!nuevoCliente.nombre) return;
-        
-        // Guardamos el cliente en el catálogo maestro
-        const clienteCreado = {
-            ...nuevoCliente,
-            id: Date.now(), // Simulación temporal de ID único
-        };
-        agregarCliente(clienteCreado);
-        
-        // Y lo seleccionamos automáticamente para la venta actual
+        const clienteCreado = await agregarCliente(nuevoCliente);
         setCliente(clienteCreado);
         setModoNuevo(false);
     };

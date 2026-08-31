@@ -23,24 +23,41 @@ const useClienteStore = create((set) => ({
   },
 
   // Agregar un cliente nuevo
-  agregarCliente: (cliente) =>
+  agregarCliente: async (cliente) => {
+    const { data, error } = await supabase.from('clientes').insert([cliente]).select()
+    if (error) {
+      console.error('Error al agregar cliente:', error)
+      return
+    }
     set((state) => ({
-      clientes: [...state.clientes, cliente],
-    })),
+      clientes: [...state.clientes, data[0]],
+    }))
+    return data [0]
+  },
 
   // Editar un cliente existente
-  editarCliente: (id, datos) =>
+  editarCliente: async (id, datos) => {
+    const { data, error } = await supabase.from('clientes').update(datos).eq('id', id).select()
+    if (error) {
+      console.error('Error al editar cliente:', error)
+      return
+    }
     set((state) => ({
-      clientes: state.clientes.map((c) =>
-        c.id === id ? { ...c, ...datos } : c
-      ),
-    })),
+      clientes: state.clientes.map((c) => (c.id === id ? { ...c, ...data[0] } : c)),
+    }))
+  },
 
   // Eliminar un cliente
-  eliminarCliente: (id) =>
+  eliminarCliente: async (id) => {
+    const { error } = await supabase.from('clientes').delete().eq('id', id)
+    if (error) {
+      console.error('Error al eliminar cliente:', error)
+      return
+    }
     set((state) => ({
       clientes: state.clientes.filter((c) => c.id !== id),
-    })),
+    }))
+  },
 }))
 
 export default useClienteStore
