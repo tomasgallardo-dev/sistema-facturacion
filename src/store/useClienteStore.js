@@ -1,30 +1,34 @@
 // useClienteStore.js
-// Store de clientes con Zustand.
-// Maneja el CRUD completo de clientes del sistema.
-// Los clientes iniciales se cargan desde data/clientesIniciales.js.
+// Store de clientes con Zustand + Supabase.
+// Maneja el catálogo/maestro de clientes (alta, baja, modificación).
 //
-// Diferencia con useVentaStore:
-//   - useVentaStore  → cliente seleccionado para la venta ACTUAL.
-//   - useClienteStore → el catálogo/maestro de clientes (alta, baja, modificación).
+// Diferencia con useCarritoStore:
+//   - useCarritoStore → cliente seleccionado para la venta ACTUAL.
+//   - useClienteStore → el catálogo completo de clientes.
 
 import { create } from 'zustand'
-import clientesIniciales from '../data/clientesIniciales'
+import supabase from '../lib/supabase'
 
 const useClienteStore = create((set) => ({
-  // Estado inicial: clientes precargados de ejemplo
-  clientes: clientesIniciales,
+  clientes: [],
 
-  // Agregar un cliente nuevo al catálogo
+  // Traer todos los clientes desde Supabase
+  fetchClientes: async () => {
+    const { data, error } = await supabase.from('clientes').select('*')
+    if (error) {
+      console.error('Error al traer clientes:', error)
+      return
+    }
+    set({ clientes: data })
+  },
+
+  // Agregar un cliente nuevo
   agregarCliente: (cliente) =>
     set((state) => ({
-      clientes: [
-        ...state.clientes,
-        // Asignamos un id único basado en la marca de tiempo
-        { ...cliente, id: Date.now() },
-      ],
+      clientes: [...state.clientes, cliente],
     })),
 
-  // Editar un cliente existente, buscándolo por su id
+  // Editar un cliente existente
   editarCliente: (id, datos) =>
     set((state) => ({
       clientes: state.clientes.map((c) =>
@@ -32,7 +36,7 @@ const useClienteStore = create((set) => ({
       ),
     })),
 
-  // Eliminar un cliente por su id
+  // Eliminar un cliente
   eliminarCliente: (id) =>
     set((state) => ({
       clientes: state.clientes.filter((c) => c.id !== id),
@@ -40,4 +44,3 @@ const useClienteStore = create((set) => ({
 }))
 
 export default useClienteStore
-

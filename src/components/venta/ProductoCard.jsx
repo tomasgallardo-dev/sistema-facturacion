@@ -1,8 +1,8 @@
-import useVentaStore from '../../../src/store/useVentaStore'
+import useCarritoStore from '../../../src/store/useCarritoStore'
 import './ProductoCard.css'
 
 const ProductoCard = ({ producto }) => {
-    const { agregarItem } = useVentaStore()
+    const { agregarItem } = useCarritoStore()
 
     //Definimos si el stock es bajo o agregado 
     const sinStock = producto.stock === 0

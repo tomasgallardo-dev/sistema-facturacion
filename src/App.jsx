@@ -8,19 +8,8 @@ import VentaPage from './pages/VentaPage'
 import ClientesPage from './pages/ClientesPage'
 import InventarioPage from './pages/InventarioPage'
 import ReportesPage from './pages/ReportesPage'
-import { useEffect } from 'react'
-import supabase from './lib/supabase'
 
 const App = () => {
-
-  useEffect(() => {
-    const probarConexion = async () => {
-      const { data, error } = await supabase.from('clientes').select('*')
-      console.log('Datos:', data)
-      console.log('Error:', error)
-    }
-    probarConexion()
-  }, [])
 
   return (
     <BrowserRouter>

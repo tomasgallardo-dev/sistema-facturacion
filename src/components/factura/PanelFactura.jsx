@@ -10,7 +10,7 @@
 //   4. Se abre el modal con la factura generada.
 
 import { useState } from "react";
-import useVentaStore from "../../store/useVentaStore";
+import useCarritoStore from "../../store/useCarritoStore";
 import useVentasStore from "../../store/useVentasStore";
 import calcularTotales from "../../utils/calcularTotales";
 import ItemFactura from "./ItemFactura";
@@ -18,7 +18,7 @@ import ModalFacturaFinal from "./ModalFacturaFinal";
 import "./PanelFactura.css";
 
 const PanelFactura = () => {
-  const { items, cliente, medioPago, setMedioPago, limpiarVenta } = useVentaStore();
+  const { items, cliente, medioPago, setMedioPago, limpiarVenta } = useCarritoStore();
   const { agregarVenta } = useVentasStore();
   const [mostrarModal, setMostrarModal] = useState(false);
 

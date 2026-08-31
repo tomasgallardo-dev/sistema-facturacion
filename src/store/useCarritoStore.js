@@ -1,16 +1,14 @@
 import { create } from "zustand";
-import clientesIniciales from "../data/clientesIniciales";
 
-const useVentaStore = create((set) => ({
-  //Estado
-  clientes: clientesIniciales,
+const useCarritoStore = create((set) => ({
+  // Estado
   items: [],
   cliente: null,
   // Medio de pago seleccionado para la venta actual
   medioPago: 'efectivo',
 
-  //Agregar producto al carrito
-  //Si el producto ya existe, suma la cantidad
+  // Agregar producto al carrito
+  // Si el producto ya existe, suma la cantidad
   agregarItem: (producto) =>
     set((state) => {
       const existe = state.items.find((item) => item.id === producto.id);
@@ -30,6 +28,7 @@ const useVentaStore = create((set) => ({
       };
     }),
 
+  // Restar cantidad de un producto
   restarItem: (id) =>
     set((state) => {
       const item = state.items.find((item) => item.id === id);
@@ -49,20 +48,20 @@ const useVentaStore = create((set) => ({
       };
     }),
 
-  //Eliminar producto por id
+  // Eliminar producto entero del carrito por id
   eliminarItem: (id) =>
     set((state) => ({
       items: state.items.filter((item) => item.id !== id),
     })),
 
-  //Guardar clientes seleccionado
+  // Guardar cliente seleccionado para esta venta
   setCliente: (cliente) => set({ cliente }),
 
-  //Guardar el medio de pago seleccionado
+  // Guardar el medio de pago seleccionado
   setMedioPago: (medioPago) => set({ medioPago }),
 
-  //limpiar todo al terminar la venta
+  // Limpiar todo al terminar la venta
   limpiarVenta: () => set({ items: [], cliente: null, medioPago: 'efectivo' }),
 }));
 
-export default useVentaStore;
+export default useCarritoStore;

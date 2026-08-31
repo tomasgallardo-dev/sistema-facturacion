@@ -1,49 +1,59 @@
-import { useState } from 'react';
-import useVentaStore from '../../../src/store/useVentaStore';
-import useClienteStore from '../../../src/store/useClienteStore';
+// FormCliente.jsx: Interfaz para seleccionar un cliente existente o crear uno rápido.
+// Conecta con useClienteStore (catálogo global en Supabase) y useCarritoStore (venta actual).
+// Maneja sus propios estilos mediante FormCliente.css.
+import { useState, useEffect } from 'react';
+import useCarritoStore from '../../store/useCarritoStore';
+import useClienteStore from '../../store/useClienteStore';
 import './FormCliente.css';
 
 const FormCliente = () => {
-    // El cliente seleccionado y su setter vienen del store de venta actual
-    const { cliente, setCliente } = useVentaStore()
-    // El catálogo de clientes (maestro) viene de useClienteStore
-    // Así los clientes creados en la página "Clientes" aparecen acá
-    const { clientes, agregarCliente } = useClienteStore()
+    // El carrito ahora SOLO maneja al cliente seleccionado para la venta actual
+    const { cliente, setCliente } = useCarritoStore();
+    
+    // El store de clientes maneja el catálogo maestro y la conexión a Supabase
+    const { clientes, agregarCliente, fetchClientes } = useClienteStore();
 
-    const [modoNuevo, setModoNuevo] = useState(false)
+    // Disparador: Al cargar este componente en pantalla, vamos a buscar los clientes
+    useEffect(() => {
+        fetchClientes();
+    }, []);
+
+    const [modoNuevo, setModoNuevo] = useState(false);
     const [nuevoCliente, setNuevoCliente] = useState({
         nombre: '',
         cuit: '',
         condicionIva: 'Consumidor Final',
         tipoComprobante: 'Factura B',
-    })
+    });
 
     const handleSeleccionar = (e) => {
-        const id = Number (e.target.value)
-        const encontrado = clientes.find((c) => c.id === id)
-        setCliente(encontrado || null) 
-    }
+        const id = Number(e.target.value);
+        const encontrado = clientes.find((c) => c.id === id);
+        setCliente(encontrado || null); 
+    };
 
     const handleNuevoCliente = (e) => {
-        const { name, value } = e.target
+        const { name, value } = e.target;
         setNuevoCliente((prev) => ({
             ...prev,
             [name]: value,
-        }))
-    }
+        }));
+    };
 
     const handleConfirmarNuevo = () => {
-        if (!nuevoCliente.nombre) return
+        if (!nuevoCliente.nombre) return;
+        
         // Guardamos el cliente en el catálogo maestro
         const clienteCreado = {
             ...nuevoCliente,
-            id: Date.now(),
-        }
-        agregarCliente(clienteCreado)
-        // Y lo seleccionamos para la venta actual
-        setCliente(clienteCreado)
-        setModoNuevo(false)
-    }
+            id: Date.now(), // Simulación temporal de ID único
+        };
+        agregarCliente(clienteCreado);
+        
+        // Y lo seleccionamos automáticamente para la venta actual
+        setCliente(clienteCreado);
+        setModoNuevo(false);
+    };
 
     return (
         <div className="form-cliente">
@@ -65,8 +75,9 @@ const FormCliente = () => {
                         </select>
                     </div>
 
-                    <button className="btn-nuevo-cliente"
-                    onClick={() => setModoNuevo(true)}
+                    <button 
+                        className="btn-nuevo-cliente"
+                        onClick={() => setModoNuevo(true)}
                     >
                         + Nuevo
                     </button>
@@ -132,37 +143,34 @@ const FormCliente = () => {
                             onClick={() => setModoNuevo(false)}
                         >
                             Cancelar
-                            </button>
-                            <button
-                                className="btn-confirmar"
-                                onClick={handleConfirmarNuevo}
-                                disabled={!nuevoCliente.nombre}
-                            >
-                                Confirmar
-                            </button>
-                        </div>
-                    </div>
-                )}
-
-                {cliente && (
-                    <div className="form-cliente-activo">
-                        <span className="cliente-activo-nombre">{cliente.nombre}</span>
-
-                        <span className="cliente-activo-tipo">{cliente.tipoComprobante}</span>
-
-                        <span className="cliente-activo-cuit">{cliente.cuit}</span>
-
+                        </button>
                         <button
-                            className="btn-cambiar-cliente"
-                            onClick={() => setCliente(null)}
+                            className="btn-confirmar"
+                            onClick={handleConfirmarNuevo}
+                            disabled={!nuevoCliente.nombre}
                         >
-                            cambiar
+                            Confirmar
                         </button>
                     </div>
-                )}
+                </div>
+            )}
 
-            </div>
-        )
-    }
+            {cliente && (
+                <div className="form-cliente-activo">
+                    <span className="cliente-activo-nombre">{cliente.nombre}</span>
+                    <span className="cliente-activo-tipo">{cliente.tipoComprobante}</span>
+                    <span className="cliente-activo-cuit">{cliente.cuit}</span>
 
-export default FormCliente
+                    <button
+                        className="btn-cambiar-cliente"
+                        onClick={() => setCliente(null)}
+                    >
+                        Cambiar
+                    </button>
+                </div>
+            )}
+        </div>
+    );
+};
+
+export default FormCliente;

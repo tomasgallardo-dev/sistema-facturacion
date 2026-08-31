@@ -1,8 +1,8 @@
-import useVentaStore from '../../../src/store/useVentaStore'
+import useCarritoStore from '../../../src/store/useCarritoStore'
 import './ItemFactura.css'
 
 const ItemFactura = ({item}) => {
-    const { agregarItem, restarItem, eliminarItem } = useVentaStore()
+    const { agregarItem, restarItem, eliminarItem } = useCarritoStore()
 
     return (
         <div className="item-factura">
