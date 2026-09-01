@@ -1,10 +1,16 @@
-import { useState } from 'react';
-import useProductoStore from '../../../src/store/useProductoStore'
+//aca se encarga de buscar productos por nombre o codigo y filtrarlos por categoria, ademas de mostrar los productos filtrados en tarjetas
+// conecta con useProductoStore (catálogo global en Supabase) y useCarritoStore (venta actual).
+import { useState, useEffect } from 'react';
+import useProductoStore from '../../store/useProductoStore'
 import ProductoCard from './ProductoCard'
 import './BuscadorProducto.css'
 
 const BuscadorProducto = () => {
-    const { productos } = useProductoStore()
+    const { productos, fetchProductos } = useProductoStore()
+
+    useEffect(() => {
+        fetchProductos()
+    }, [])
 
     const [busqueda, setBusqueda] = useState('')
     const [categoriaActiva, setCategoriaActiva] = useState('Todos')

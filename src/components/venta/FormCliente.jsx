@@ -1,6 +1,5 @@
-// FormCliente.jsx: Interfaz para seleccionar un cliente existente o crear uno rápido.
+// aca se encarga de la interfaz para seleccionar un cliente existente o crear uno rápido.
 // Conecta con useClienteStore (catálogo global en Supabase) y useCarritoStore (venta actual).
-// Maneja sus propios estilos mediante FormCliente.css.
 import { useState, useEffect } from 'react';
 import useCarritoStore from '../../store/useCarritoStore';
 import useClienteStore from '../../store/useClienteStore';

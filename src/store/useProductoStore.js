@@ -1,36 +1,89 @@
 import { create } from 'zustand'
-import productosIniciales from '../data/productosIniciales'
+import supabase from '../lib/supabase'
 
 const useProductoStore = create((set) => ({
   // Estado
-  productos: productosIniciales,
+  productos: [],
+
+  // Fetch
+  fetchProductos: async () => {
+    const { data, error } = await supabase.from('productos').select('*');
+    if (error) {
+      console.error('Error al obtener productos:', error);
+      return null;
+    }
+    set({ productos: data });
+  },
+
 
   // Agregar producto nuevo
-  agregarProducto: (producto) => set((state) => ({
-    productos: [
-      ...state.productos,
-      { ...producto, id: Date.now() }
-    ]
-  })),
+  agregarProducto: async (producto) => {
+    const { data, error } = await 
+    supabase.from('productos')
+    .insert([producto])
+    .select();
+
+    if (error) {
+      console.error('Error al agregar producto:', error);
+      return null;
+    }
+    set((state) => ({
+      productos: [
+        ...state.productos,
+        { ...data[0] }
+      ]
+    }));
+  },
 
   // Editar producto existente
-  editarProducto: (id, datos) => set((state) => ({
-    productos: state.productos.map((p) =>
-      p.id === id ? { ...p, ...datos } : p
-    )
-  })),
+  editarProducto: async (id, datos) => {
+    const { data, error } = await
+    supabase.from('productos')
+    .update(datos)
+    .eq('id', id)
+    .select();
+
+    if (error) {
+      console.error('Error al editar producto:', error);
+      return null;
+    }
+    set((state) => ({
+      productos: state.productos.map((p) =>
+        p.id === id ? { ...p, ...data[0] } : p
+      )
+    }));
+  },
 
   // Eliminar producto
-  eliminarProducto: (id) => set((state) => ({
-    productos: state.productos.filter((p) => p.id !== id)
-  })),
+  eliminarProducto: async (id) => {
+    const { error } = await supabase.from('productos').delete().eq('id', id);
+    if (error) {
+      console.error('Error al eliminar producto:', error);
+      return null;
+    }
+    set((state) => ({
+      productos: state.productos.filter((p) => p.id !== id)
+    }));
+  },
 
   // Actualizar stock
-  actualizarStock: (id, cantidad) => set((state) => ({
-    productos: state.productos.map((p) =>
-      p.id === id ? { ...p, stock: p.stock + cantidad } : p
-    )
-  }))
+  actualizarStock: async (id, cantidad) => {
+    const { data, error } = await
+    supabase.from('productos')
+    .update({ stock: cantidad })
+    .eq('id', id)
+    .select();
+
+    if (error) {
+      console.error('Error al actualizar stock:', error);
+      return null;
+    }
+    set((state) => ({
+      productos: state.productos.map((p) =>
+        p.id === id ? { ...p, stock: data[0].stock } : p
+      )
+    }));
+  }
 }))
 
 export default useProductoStore

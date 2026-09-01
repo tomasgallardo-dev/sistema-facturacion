@@ -1,10 +1,14 @@
-import useProductoStore from "../../../src/store/useProductoStore";
+import useProductoStore from "../../store/useProductoStore";
 import "./ListaProductos.css";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import FormProducto from "./FormProducto";
 
 const ListaProductos = () => {
-const { productos, eliminarProducto } = useProductoStore();
+const { productos, eliminarProducto, fetchProductos } = useProductoStore();
+
+useEffect (() => {
+    fetchProductos();
+}, []);
 
 const [mostrarForm, setMostrarForm] = useState(false);
 const [productoEditar, setProductoEditar] = useState(null);
