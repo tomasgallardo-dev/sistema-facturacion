@@ -47,14 +47,14 @@ const ListaClientes = ({ onNuevo, onEditar }) => {
                     title="Editar cliente"
                     onClick={() => onEditar(cliente)}
                   >
-                    ✏️
+                    Editar
                   </button>
                   <button
                     className="btn-eliminar"
                     title="Eliminar cliente"
                     onClick={() => eliminarCliente(cliente.id)}
                   >
-                    🗑
+                    Eliminar
                   </button>
                 </td>
               </tr>

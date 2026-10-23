@@ -37,61 +37,76 @@ const LoginPage = () => {
 
   return (
     <div className="login-page">
-      <div className="login-card">
-        <div className="login-logo">
-          <span>🧾</span>
-          <h1>Sistema de Facturación</h1>
-        </div>
+      <div className="login-frame">
+        <section className="login-intro">
+          <span className="login-overline">Gestión comercial</span>
+          <h1>Menos ruido. Más control.</h1>
+          <p>
+            Ventas, inventario y reportes en una experiencia simple, ordenada
+            y lista para tu comercio.
+          </p>
+          <span className="login-rule" aria-hidden="true" />
+          <span className="login-intro-meta">
+            Facturación · Stock · Reportes
+          </span>
+        </section>
 
-        <h2>{modoRegistro ? 'Crear cuenta' : 'Iniciar sesión'}</h2>
-
-        <form onSubmit={handleSubmit} className="login-form">
-          <div className="form-campo">
-            <label>Email</label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="tucorreo@comercio.com.ar"
-              autoFocus
-              required
-            />
+        <section className="login-card">
+          <div className="login-logo">
+            <span className="login-mark">F</span>
+            <h1>Sistema de facturación</h1>
           </div>
 
-          <div className="form-campo">
-            <label>Contraseña</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              required
-            />
-          </div>
+          <h2>{modoRegistro ? 'Crear cuenta' : 'Iniciar sesión'}</h2>
 
-          {error && <div className="login-error">{error}</div>}
+          <form onSubmit={handleSubmit} className="login-form">
+            <div className="form-campo">
+              <label>Email</label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="tucorreo@comercio.com.ar"
+                autoFocus
+                required
+              />
+            </div>
+
+            <div className="form-campo">
+              <label>Contraseña</label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                required
+              />
+            </div>
+
+            {error && <div className="login-error">{error}</div>}
+
+            <button
+              type="submit"
+              className="btn-confirmar"
+              disabled={cargando}
+            >
+              {cargando
+                ? 'Procesando...'
+                : modoRegistro
+                ? 'Crear cuenta'
+                : 'Ingresar'}
+            </button>
+          </form>
 
           <button
-            type="submit"
-            className="btn-confirmar"
-            disabled={cargando}
+            className="login-toggle"
+            onClick={() => setModoRegistro((m) => !m)}
           >
-            {cargando
-              ? 'Procesando...'
-              : modoRegistro
-              ? 'Crear cuenta'
-              : 'Ingresar'}
+            {modoRegistro
+              ? 'Ya tengo cuenta, quiero ingresar'
+              : '¿No tenés cuenta? Creá una'}
           </button>
-        </form>
-
-        <button
-          className="login-toggle"
-          onClick={() => setModoRegistro((m) => !m)}
-        >
-          {modoRegistro
-            ? 'Ya tengo cuenta, quiero ingresar'
-            : '¿No tenés cuenta? Creá una'}
-        </button>
+        </section>
       </div>
     </div>
   )

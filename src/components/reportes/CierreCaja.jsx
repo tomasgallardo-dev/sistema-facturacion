@@ -43,7 +43,7 @@ const CierreCaja = () => {
   if (cajaCerrada && resumen) {
     return (
       <div className="cierre-caja">
-        <h3>🧾 Cierre de caja</h3>
+        <h3>Cierre de caja</h3>
         <div className="cierre-ticket">
           <h4>Resumen del día</h4>
           <p className="cierre-fecha">{resumen.fecha}</p>
@@ -86,7 +86,7 @@ const CierreCaja = () => {
   if (ventas.length === 0) {
     return (
       <div className="cierre-caja">
-        <h3>🧾 Cierre de caja</h3>
+        <h3>Cierre de caja</h3>
         <div className="cierre-vacio">
           Todavía no hay ventas registradas en el día.
         </div>
@@ -97,7 +97,7 @@ const CierreCaja = () => {
   // Vista normal con resumen del día y botón de cierre
   return (
     <div className="cierre-caja">
-      <h3>🧾 Cierre de caja</h3>
+      <h3>Cierre de caja</h3>
 
       <div className="cierre-resumen">
         <p className="cierre-fecha">{fechaHoy}</p>

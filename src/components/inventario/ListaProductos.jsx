@@ -49,10 +49,10 @@ const [productoEditar, setProductoEditar] = useState(null);
                         <td>${producto.precio.toLocaleString("es-AR")}</td>
                         <td>
                         {producto.stock === 0 && (
-                            <span className="sin-stock">🔴 Sin stock</span>
+                            <span className="sin-stock">Sin stock</span>
                         )}
                         {producto.stock > 0 && producto.stock <= umbralStockBajo && (
-                            <span className="stock-bajo">⚠️ {producto.stock}</span>
+                            <span className="stock-bajo">{producto.stock} bajo</span>
                         )}
                         {producto.stock > umbralStockBajo && producto.stock}
                         </td>
@@ -64,13 +64,13 @@ const [productoEditar, setProductoEditar] = useState(null);
                                 setMostrarForm(true);
                                 }}
                             >
-                            ✏️
+                            Editar
                             </button>
                             <button
                                 className="btn-eliminar"
                                 onClick={() => eliminarProducto(producto.id)}
                             >
-                            🗑
+                            Eliminar
                             </button>
                         </td>
                     </tr>

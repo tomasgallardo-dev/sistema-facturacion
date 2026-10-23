@@ -4,6 +4,7 @@
 
 import { useState, useEffect } from 'react';
 import useProductoStore from '../../store/useProductoStore'
+import Icon from '../ui/Icon'
 import ProductoCard from './ProductoCard'
 import './BuscadorProducto.css'
 
@@ -37,7 +38,7 @@ const BuscadorProducto = () => {
         <div className="buscador">
 
             <div className="buscador-search">
-                <span className="buscador-icon">🔍</span>
+                <Icon className="buscador-icon" name="buscar" size={15} />
                 <input
                     type="text"
                     placeholder="Buscar por nombre o código..."

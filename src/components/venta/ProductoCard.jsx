@@ -16,7 +16,7 @@ const ProductoCard = ({ producto }) => {
     const stockBajo = producto.stock > 0 && producto.stock <= umbralStockBajo
 
     return (
-        <div className={`producto-card ${sinStock ? 'son-stock' : ''}`}>
+        <div className={`producto-card ${sinStock ? 'sin-stock' : ''}`}>
 
             <div className="producto-card-info"><span className="producto-card-categoria">
                 {producto.categoria}
@@ -38,7 +38,7 @@ const ProductoCard = ({ producto }) => {
                 )}
                 {stockBajo && (
                     <span className="producto-card-stock stock-bajo-text">
-                        ⚠ Stock: {producto.stock}
+                        Stock bajo: {producto.stock}
                     </span>
                 )}
                 {!sinStock && !stockBajo && (

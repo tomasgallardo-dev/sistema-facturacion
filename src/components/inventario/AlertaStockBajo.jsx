@@ -17,11 +17,11 @@ const AlertaStockBajo = () => {
 
     return (
         <div className="alerta-stock">
-            <span>⚠️ Productos con stock bajo</span>
+            <span>Productos con stock bajo</span>
             <ul>
                 {productosConProblema.map(p => (
                     <li key={p.id}>
-                        {p.nombre} — {p.stock === 0 ? '🔴 Sin stock' : `${p.stock} unidades`}
+                        {p.nombre} — {p.stock === 0 ? 'Sin stock' : `${p.stock} unidades`}
                     </li>
                 ))}
             </ul>

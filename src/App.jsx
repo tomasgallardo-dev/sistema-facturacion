@@ -81,9 +81,9 @@ const App = () => {
   return (
     <BrowserRouter>
       <div className="app-shell">
-        <Header />
-        <div className="app-layout">
-          <Sidebar />
+        <Sidebar />
+        <div className="app-main">
+          <Header />
           <main className="app-contenido">
             <Routes>
               <Route path="/" element={<VentaPage />} />

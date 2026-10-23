@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react'
 import useVentaStore from '../../store/useVentaStore'
 import useClienteStore from '../../store/useClienteStore'
 import ClienteForm from '../clientes/ClienteForm'
+import Icon from '../ui/Icon'
 import './FormCliente.css'
 
 const FormCliente = () => {
@@ -32,7 +33,7 @@ const FormCliente = () => {
       {!modoNuevo ? (
         <div className="form-cliente-selector">
           <div className="form-cliente-select-wrap">
-            <span className="form-cliente-icon">👤</span>
+            <Icon className="form-cliente-icon" name="clientes" size={15} />
             <select
               onChange={handleSeleccionar}
               value={cliente?.id || ''}

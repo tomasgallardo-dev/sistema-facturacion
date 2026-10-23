@@ -28,7 +28,7 @@ const Dashboard = () => {
 
       <div className="dashboard-cards">
         <div className="card-metrica">
-          <span className="card-metrica-icon">💰</span>
+          <span className="card-metrica-icon">01</span>
           <div>
             <span className="card-metrica-valor">
               ${totalIngresos.toLocaleString("es-AR")}
@@ -38,7 +38,7 @@ const Dashboard = () => {
         </div>
 
         <div className="card-metrica">
-          <span className="card-metrica-icon">🧾</span>
+          <span className="card-metrica-icon">02</span>
           <div>
             <span className="card-metrica-valor">{totalVentas}</span>
             <span className="card-metrica-etiqueta">Ventas Realizadas</span>
@@ -46,7 +46,7 @@ const Dashboard = () => {
         </div>
 
         <div className="card-metrica">
-          <span className="card-metrica-icon">📦</span>
+          <span className="card-metrica-icon">03</span>
           <div>
             <span className="card-metrica-valor">{totalItemsVendidos}</span>
             <span className="card-metrica-etiqueta">Items Vendidos</span>
@@ -54,7 +54,7 @@ const Dashboard = () => {
         </div>
 
         <div className="card-metrica">
-          <span className="card-metrica-icon">📊</span>
+          <span className="card-metrica-icon">04</span>
           <div>
             <span className="card-metrica-valor">
               ${ticketPromedio.toLocaleString("es-AR")}

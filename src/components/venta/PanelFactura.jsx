@@ -97,7 +97,10 @@ const PanelFactura = () => {
   return (
     <div className="panel-factura">
       <div className="panel-factura-header">
-        <span>🧾 Factura</span>
+        <span>Factura</span>
+        <span className="panel-factura-count">
+          {items.length} {items.length === 1 ? 'ítem' : 'ítems'}
+        </span>
       </div>
 
       <div className="panel-factura-items">

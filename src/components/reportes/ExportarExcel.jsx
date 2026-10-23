@@ -27,7 +27,7 @@ const ExportarExcel = () => {
   return (
     <div className="exportar-excel">
       <div className="exportar-info">
-        <span className="exportar-icono">📤</span>
+        <span className="exportar-icono">XLSX</span>
         <div>
           <h3>Exportar ventas</h3>
           <p>

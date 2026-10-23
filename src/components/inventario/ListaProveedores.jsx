@@ -173,15 +173,15 @@ const ListaProveedores = () => {
                     title="Editar proveedor"
                     onClick={() => handleEditar(proveedor)}
                   >
-                    ✏️
-                  </button>
+                    Editar
+                    </button>
                   <button
                     className="btn-eliminar"
                     title="Eliminar proveedor"
                     onClick={() => handleEliminar(proveedor.id)}
                   >
-                    🗑
-                  </button>
+                    Eliminar
+                    </button>
                 </td>
               </tr>
             ))}

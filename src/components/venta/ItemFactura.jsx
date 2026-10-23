@@ -12,7 +12,7 @@ const ItemFactura = ({ item }) => {
         <div className="item-factura">
             <div className="item-factura-info">
                 <span className="item-factura-nombre">{item.nombre}</span>
-                <span className="item-facura-precio-unit">
+                <span className="item-factura-precio-unit">
                     ${item.precio.toLocaleString('es-AR')} c/u
                 </span>
             </div>
@@ -31,7 +31,7 @@ const ItemFactura = ({ item }) => {
             className="item-factura-eliminar"
             onClick={() => eliminarItem(item.id)}
         >
-            🗑
+            ×
         </button>
     </div>
     )
