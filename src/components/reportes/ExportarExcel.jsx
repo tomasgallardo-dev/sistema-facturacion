@@ -1,9 +1,9 @@
 // ExportarExcel.jsx
-// Componente que permite exportar el historial de ventas a un archivo
-// CSV compatible con Excel. Usa la utilidad exportarExcel.js.
+// Botón para exportar el historial de ventas a un archivo CSV compatible con Excel.
+// Se conecta con: store/useVentasStore.js (ventas) y utils/exportarExcel.js (genera y descarga el CSV).
 
-import useVentasStore from '../../../src/store/useVentasStore'
-import { exportarVentasExcel } from '../../../src/utils/exportarExcel'
+import useVentasStore from '../../store/useVentasStore'
+import { exportarVentasCSV } from '../../utils/exportarExcel'
 import './ExportarExcel.css'
 
 const ExportarExcel = () => {
@@ -21,7 +21,7 @@ const ExportarExcel = () => {
       alert('No hay ventas para exportar.')
       return
     }
-    exportarVentasExcel(ventas, generarNombreArchivo())
+    exportarVentasCSV(ventas, generarNombreArchivo())
   }
 
   return (

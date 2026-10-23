@@ -1,43 +1,25 @@
 // Dashboard.jsx
-// Panel principal de reportes.
-// Muestra tarjetas con métricas clave:
-//   - Total de ingresos.
-//   - Cantidad de ventas.
-//   - Items vendidos.
-//   - Ticket promedio.
-// Además muestra el desglose por medio de pago.
+// Panel de reportes: métricas del día, desglose por medio de pago, listado de ventas y cierre de caja.
+// Se conecta con: store/useVentasStore.js (todas las métricas) y lib/config.js (medios de pago).
 
 import useVentasStore from "../../store/useVentasStore";
+import CONFIG from "../../lib/config";
 import "./Dashboard.css";
-import { exportarVentasCSV } from "../../utils/exportarExcel";
 
 const Dashboard = () => {
-  const { ventas, limpiarVentas } = useVentasStore();
+  const {
+    ventas,
+    limpiarVentas,
+    totalIngresos,
+    totalVentas,
+    totalItemsVendidos,
+    ticketPromedio,
+    ventasPorMedioPago,
+  } = useVentasStore();
 
-  const totalVentas = ventas.length;
-
-  const totalIngresos = ventas.reduce((acumulado, venta) => {
-    return acumulado + venta.totales.total;
-  }, 0);
-
-  const totalItems = ventas.reduce((acumulado, venta) => {
-    const cantidadEnEstaVenta = venta.items.reduce(
-      (acc, item) => acc + item.cantidad,
-      0,
-    );
-    return acumulado + cantidadEnEstaVenta;
-  }, 0);
-
-  const ticketPromedio = totalVentas === 0 ? 0 : totalIngresos / totalVentas;
-
-  const totalPorMedioPago = (medio) => {
-    const ventasDeEseMedio = ventas.filter((v) => v.medioPago === medio);
-
-    const total = ventasDeEseMedio.reduce((acc, v) => acc + v.totales.total, 0);
-    const cantidad = ventasDeEseMedio.length;
-
-    return { total, cantidad };
-  };
+  const porMedio = ventasPorMedioPago();
+  const totalPorMedio = (medio) =>
+    porMedio.find((r) => r.medioPago === medio) || { total: 0, cantidad: 0 };
 
   const handleCerrarCaja = () => {
     const confirmar = window.confirm(
@@ -57,7 +39,7 @@ const Dashboard = () => {
           <span className="card-metrica-icon">💰</span>
           <div>
             <span className="card-metrica-valor">
-              ${totalIngresos.toLocaleString("es-AR")}
+              ${totalIngresos().toLocaleString("es-AR")}
             </span>
             <span className="card-metrica-etiqueta">Ingresos Totales</span>
           </div>
@@ -66,7 +48,7 @@ const Dashboard = () => {
         <div className="card-metrica">
           <span className="card-metrica-icon">🧾</span>
           <div>
-            <span className="card-metrica-valor">{totalVentas}</span>
+            <span className="card-metrica-valor">{totalVentas()}</span>
             <span className="card-metrica-etiqueta">Ventas Realizadas</span>
           </div>
         </div>
@@ -74,7 +56,7 @@ const Dashboard = () => {
         <div className="card-metrica">
           <span className="card-metrica-icon">📦</span>
           <div>
-            <span className="card-metrica-valor">{totalItems}</span>
+            <span className="card-metrica-valor">{totalItemsVendidos()}</span>
             <span className="card-metrica-etiqueta">Items Vendidos</span>
           </div>
         </div>
@@ -83,7 +65,7 @@ const Dashboard = () => {
           <span className="card-metrica-icon">📊</span>
           <div>
             <span className="card-metrica-valor">
-              ${ticketPromedio.toLocaleString("es-AR")}
+              ${ticketPromedio().toLocaleString("es-AR")}
             </span>
             <span className="card-metrica-etiqueta">Ticket Promedio</span>
           </div>
@@ -93,29 +75,16 @@ const Dashboard = () => {
       <div className="dashboard-medios-pago">
         <h3>Ventas por medio de pago</h3>
 
-        <div className="medio-pago-item">
-          <span>💵 Efectivo</span>
-          <span>
-            ${totalPorMedioPago("efectivo").total.toLocaleString("es-AR")}
-          </span>
-          <span>({totalPorMedioPago("efectivo").cantidad} ventas)</span>
-        </div>
-
-        <div className="medio-pago-item">
-          <span>💳 Tarjeta</span>
-          <span>
-            ${totalPorMedioPago("tarjeta").total.toLocaleString("es-AR")}
-          </span>
-          <span>({totalPorMedioPago("tarjeta").cantidad} ventas)</span>
-        </div>
-
-        <div className="medio-pago-item">
-          <span>🏦 Transferencia</span>
-          <span>
-            ${totalPorMedioPago("transferencia").total.toLocaleString("es-AR")}
-          </span>
-          <span>({totalPorMedioPago("transferencia").cantidad} ventas)</span>
-        </div>
+        {CONFIG.mediosPago.map((medio) => {
+          const resumen = totalPorMedio(medio.id)
+          return (
+            <div key={medio.id} className="medio-pago-item">
+              <span>{medio.label}</span>
+              <span>${resumen.total.toLocaleString("es-AR")}</span>
+              <span>({resumen.cantidad} ventas)</span>
+            </div>
+          )
+        })}
       </div>
 
       <div className="dashboard-ventas">
@@ -137,8 +106,8 @@ const Dashboard = () => {
             </thead>
             <tbody>
               {ventas.map((venta) => (
-                <tr key={venta.id}>
-                  <td>{venta.id}</td>
+                <tr key={venta.numero || venta.id}>
+                  <td>{venta.numero || venta.id}</td>
                   <td>{venta.fecha}</td>
                   <td>{venta.cliente?.nombre || "Consumidor Final"}</td>
                   <td>{venta.items.length}</td>
@@ -153,12 +122,9 @@ const Dashboard = () => {
 
       <div className="cierre-caja">
         <h3>Cierre de Caja</h3>
-        <p>Total del dia: ${totalIngresos.toLocaleString("es-AR")}</p>
-        <p>Ventas: {totalVentas}</p>
+        <p>Total del dia: ${totalIngresos().toLocaleString("es-AR")}</p>
+        <p>Ventas: {totalVentas()}</p>
         <button onClick={handleCerrarCaja}>Cerrar caja</button>
-        <button onClick={() => exportarVentasCSV(ventas)}>
-          📊 Exportar a Excel
-        </button>
       </div>
     </div>
   );

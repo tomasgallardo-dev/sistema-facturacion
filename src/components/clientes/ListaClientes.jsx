@@ -1,9 +1,8 @@
 // ListaClientes.jsx
-// Componente que muestra la tabla de clientes registrados.
-// Incluye acciones de editar y eliminar, y un botón para crear un cliente nuevo.
-// Recibe "onNuevo" (para abrir el form de alta) y "onEditar" (para editar).
+// Tabla de clientes con acciones de editar/eliminar y acceso al alta rápida.
+// Se conecta con: store/useClienteStore.js (clientes y eliminarCliente) y pages/ClientesPage.jsx (callbacks onNuevo/onEditar).
 
-import useClienteStore from '../../../src/store/useClienteStore'
+import useClienteStore from '../../store/useClienteStore'
 import './ListaClientes.css'
 
 const ListaClientes = ({ onNuevo, onEditar }) => {

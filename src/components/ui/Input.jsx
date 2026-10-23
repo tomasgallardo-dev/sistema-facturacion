@@ -1,7 +1,6 @@
 // Input.jsx
-// Campo de entrada de texto reutilizable.
-// Incluye una etiqueta opcional y estilos consistentes.
-// El "label" se muestra arriba del input si se pasa.
+// Campo de entrada de texto reutilizable con etiqueta opcional y estilos consistentes.
+// Se conecta con: components/ui/ui.css (estilos); exportado para cualquier componente de la app.
 
 import './ui.css'
 

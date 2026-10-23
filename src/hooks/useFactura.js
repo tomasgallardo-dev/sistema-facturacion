@@ -1,37 +1,30 @@
 // useFactura.js
-// Hook para manejar la lógica de generación de facturas.
-// Se encarga de:
-//   - Generar el número de factura secuencial.
-//   - Obtener la fecha actual formateada (solo una vez por montaje).
-//   - Armar el objeto completo de datos de la factura a partir de la venta.
-//   - Llevar el conteo de facturas generadas en la sesión.
+// Hook que arma el objeto completo de la factura: número, fecha, cliente, items, totales y empresa.
+// Se conecta con: utils/generarNumeroFactura.js, lib/config.js, store/useEmpresaStore.js y components/venta/PanelFactura.jsx.
 
-import { useMemo, useState, useCallback } from 'react'
+import { useCallback } from 'react'
 import generarNumeroFactura from '../utils/generarNumeroFactura'
+import CONFIG from '../lib/config'
+import useEmpresaStore from '../store/useEmpresaStore'
 
 const useFactura = () => {
-  // Contador de facturas generadas en la sesión
-  const [facturasGeneradas, setFacturasGeneradas] = useState(0)
+  // Empresa del usuario logueado: sus datos van impresos en el PDF.
+  const empresa = useEmpresaStore((s) => s.empresa)
 
-  // La fecha se calcula UNA sola vez al montar el hook
-  // (no queremos que cambie si la venta se extiende pasada la medianoche)
-  const fechaActual = useMemo(() => {
-    return new Date().toLocaleDateString('es-AR', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-    })
-  }, [])
+  const fechaActual = new Date().toLocaleDateString('es-AR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  })
 
   /**
    * Construye el objeto completo de una factura.
    * @param {Object} params - { items, cliente, totales, medioPago }
    * @returns {Object} - Factura con número, fecha, datos del cliente, etc.
    */
-  const crearFactura = useCallback(({ items, cliente, totales, medioPago }) => {
-    // Generamos el número secuencial de factura
-    const numero = generarNumeroFactura()
-    setFacturasGeneradas((n) => n + 1)
+  const crearFactura = useCallback(({ items, cliente, totales, medioPago, numero: numeroExterno }) => {
+    // Si la DB ya generó el número (registrar_venta), se usa ESE número real.
+    const numero = numeroExterno || generarNumeroFactura(empresa?.puntoVenta ?? CONFIG.puntoVenta)
 
     return {
       numero,
@@ -46,21 +39,19 @@ const useFactura = () => {
       },
       totales,
       medioPago,
-      // Datos del comercio emisor
+      // Datos del comercio emisor (configurable)
       empresa: {
-        nombre: 'Supermercado JS',
-        cuit: '30-12345678-9',
-        direccion: 'Corrientes, Argentina',
+        nombre: empresa?.nombre ?? CONFIG.empresa.nombre,
+        cuit: empresa?.cuit ?? CONFIG.empresa.cuit,
+        direccion: empresa?.direccion ?? CONFIG.empresa.direccion,
       },
     }
-  }, [fechaActual])
+  }, [empresa, fechaActual])
 
   return {
     fechaActual,
-    facturasGeneradas,
     crearFactura,
   }
 }
 
 export default useFactura
-

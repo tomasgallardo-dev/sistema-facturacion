@@ -1,12 +1,19 @@
-import useCarritoStore from '../../../src/store/useCarritoStore'
+// ProductoCard.jsx
+// Tarjeta de producto: muestra stock/precio y agrega el producto al carrito.
+// Se conecta con: store/useVentaStore.js (agregarItem), store/useEmpresaStore.js y lib/config.js (umbral de stock bajo).
+
+import useVentaStore from '../../store/useVentaStore'
+import useEmpresaStore from '../../store/useEmpresaStore'
+import CONFIG from '../../lib/config'
 import './ProductoCard.css'
 
 const ProductoCard = ({ producto }) => {
-    const { agregarItem } = useCarritoStore()
+    const { agregarItem } = useVentaStore()
+    const umbralStockBajo = useEmpresaStore((s) => s.empresa?.stockBajo ?? CONFIG.stockBajo)
 
-    //Definimos si el stock es bajo o agregado 
+    //Definimos si el stock es bajo o agregado
     const sinStock = producto.stock === 0
-    const stockBajo = producto.stock > 0 && producto.stock <= 3
+    const stockBajo = producto.stock > 0 && producto.stock <= umbralStockBajo
 
     return (
         <div className={`producto-card ${sinStock ? 'son-stock' : ''}`}>

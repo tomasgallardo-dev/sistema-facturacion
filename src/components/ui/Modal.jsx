@@ -1,11 +1,6 @@
 // Modal.jsx
-// Modal reutilizable para toda la aplicación.
-// Recibe:
-//   - titulo: título del modal.
-//   - onCerrar: función que se ejecuta al cerrar.
-//   - children: contenido del modal.
-//   - ancho: ancho máximo opcional (ej: "500px").
-// Renderiza un overlay y el contenido centrado.
+// Modal reutilizable: título, overlay clickeable para cerrar y contenido centrado.
+// Se conecta con: components/ui/ui.css (estilos); exportado para cualquier componente de la app.
 
 import './ui.css'
 

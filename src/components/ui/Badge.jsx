@@ -1,7 +1,6 @@
 // Badge.jsx
-// Etiqueta / insignia reutilizable.
-// Variantes: "info" (azul), "exito" (verde), "alerta" (amarillo),
-//            "peligro" (rojo), "neutro" (gris).
+// Insignia/etiqueta reutilizable con variantes de color (info, exito, alerta, peligro, neutro).
+// Se conecta con: components/ui/ui.css (estilos); exportado para cualquier componente de la app.
 
 import './ui.css'
 

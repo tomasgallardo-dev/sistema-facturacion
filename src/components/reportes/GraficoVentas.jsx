@@ -1,7 +1,6 @@
 // GraficoVentas.jsx
-// Gráfico de barras de ventas por día usando CSS puro (sin librerías).
-// Recibe un arreglo de datos: [{ fecha, total, cantidad }]
-// y muestra una barra por cada día con su monto.
+// Gráfico de barras de ventas por día hecho con CSS puro (sin librerías).
+// Se conecta con: pages/ReportesPage.jsx (le pasa los datos de useVentasStore).
 
 import './GraficoVentas.css'
 

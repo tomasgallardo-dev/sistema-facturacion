@@ -1,7 +1,6 @@
 // Button.jsx
-// Botón reutilizable de la interfaz.
-// Soporta variantes: "primario", "secundario", "peligro", "exito".
-// Y tamaños: "pequeño", "mediano", "grande".
+// Botón reutilizable con variantes (primario, secundario, peligro, exito) y tamaños.
+// Se conecta con: components/ui/ui.css (estilos); exportado para cualquier componente de la app.
 
 import './ui.css'
 

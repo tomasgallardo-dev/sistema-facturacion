@@ -1,12 +1,10 @@
-// FormNuevoCliente.jsx
-// Formulario para crear o editar un cliente.
-// - Si recibe "cliente" (objeto) → modo edición.
-// - Si recibe "cliente=null" → modo alta.
-// Al confirmar guarda en useClienteStore y avisa al padre con onCerrar().
+// ClienteForm.jsx
+// Formulario compartido de clientes (alta y edición), usado en la venta y en la página de clientes.
+// Se conecta con: store/useClienteStore.js (agregarCliente y editarCliente).
 
 import { useState } from 'react'
-import useClienteStore from '../../../src/store/useClienteStore'
-import './FormNuevoCliente.css'
+import useClienteStore from '../../store/useClienteStore'
+import './ClienteForm.css'
 
 // Estado inicial de un cliente vacío
 const clienteVacio = {
@@ -17,14 +15,12 @@ const clienteVacio = {
   direccion: '',
 }
 
-const FormNuevoCliente = ({ cliente, onCerrar }) => {
-  // Si viene "cliente" es edición, sino es alta
+const ClienteForm = ({ cliente = null, onGuardar, onCerrar }) => {
   const esEdicion = !!cliente
-
   const { agregarCliente, editarCliente } = useClienteStore()
 
-  // Estado del formulario
   const [form, setForm] = useState(cliente || clienteVacio)
+  const [guardando, setGuardando] = useState(false)
 
   // Manejador genérico de cambios en inputs/selects
   const handleCambio = (e) => {
@@ -33,15 +29,16 @@ const FormNuevoCliente = ({ cliente, onCerrar }) => {
   }
 
   // Guardar: si no hay nombre, no hace nada
-  const handleGuardar = () => {
-    if (!form.nombre.trim()) return
+  const handleGuardar = async () => {
+    if (!form.nombre.trim() || guardando) return
 
-    if (esEdicion) {
-      editarCliente(cliente.id, form)
-    } else {
-      agregarCliente(form)
-    }
-    onCerrar()
+    setGuardando(true)
+    const persistido = esEdicion
+      ? await editarCliente(cliente.id, form)
+      : await agregarCliente(form)
+    setGuardando(false)
+
+    onGuardar(persistido)
   }
 
   return (
@@ -124,9 +121,9 @@ const FormNuevoCliente = ({ cliente, onCerrar }) => {
           <button
             className="btn-confirmar"
             onClick={handleGuardar}
-            disabled={!form.nombre.trim()}
+            disabled={!form.nombre.trim() || guardando}
           >
-            {esEdicion ? 'Guardar cambios' : 'Crear cliente'}
+            {guardando ? 'Guardando...' : esEdicion ? 'Guardar cambios' : 'Crear cliente'}
           </button>
         </div>
       </div>
@@ -134,4 +131,4 @@ const FormNuevoCliente = ({ cliente, onCerrar }) => {
   )
 }
 
-export default FormNuevoCliente;
+export default ClienteForm

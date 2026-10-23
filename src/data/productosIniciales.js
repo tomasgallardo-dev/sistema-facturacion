@@ -1,3 +1,6 @@
+// productosIniciales.js
+// Datos seed históricos del catálogo de productos de la demo; ya no los llama ningún archivo.
+
 const productosIniciales = [
     {
         id:1,

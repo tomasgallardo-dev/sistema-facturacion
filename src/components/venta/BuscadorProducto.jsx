@@ -1,5 +1,7 @@
-//aca se encarga de buscar productos por nombre o codigo y filtrarlos por categoria, ademas de mostrar los productos filtrados en tarjetas
-// conecta con useProductoStore (catálogo global en Supabase) y useCarritoStore (venta actual).
+// BuscadorProducto.jsx
+// Busca productos por nombre o código, filtra por categoría y los muestra en tarjetas.
+// Se conecta con: store/useProductoStore.js (catálogo) y components/venta/ProductoCard.jsx.
+
 import { useState, useEffect } from 'react';
 import useProductoStore from '../../store/useProductoStore'
 import ProductoCard from './ProductoCard'
@@ -10,7 +12,7 @@ const BuscadorProducto = () => {
 
     useEffect(() => {
         fetchProductos()
-    }, [])
+    }, [fetchProductos])
 
     const [busqueda, setBusqueda] = useState('')
     const [categoriaActiva, setCategoriaActiva] = useState('Todos')

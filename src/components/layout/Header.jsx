@@ -1,22 +1,21 @@
-import { NavLink } from "react-router-dom";
+// Header.jsx
+// Barra superior con el branding y el nombre de la empresa logueada.
+// Se conecta con: store/useEmpresaStore.js (nombre del comercio).
+
+import useEmpresaStore from '../../store/useEmpresaStore'
 import './Header.css'
 
 const Header = () => {
+    const empresa = useEmpresaStore((s) => s.empresa)
+
     return (
         <header className="header">
             <div className="header-logo">
                 <span>🧾</span>
-                <h1>Sistema de Facturacion</h1>
+                <h1>{empresa?.nombre || 'Sistema de Facturacion'}</h1>
             </div>
-
-            <nav className="header-nav">
-                <NavLink to="/" end>Venta</NavLink>
-                <NavLink to="/clientes">Clientes</NavLink> 
-                <NavLink to="/inventario">Inventario</NavLink> 
-                <NavLink to="/reportes">Reportes</NavLink> 
-            </nav>
         </header>
     )
 }
 
-export default Header;
+export default Header

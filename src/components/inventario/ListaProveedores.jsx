@@ -1,8 +1,6 @@
 // ListaProveedores.jsx
-// Componente que muestra la lista de proveedores registrados.
-// Permite agregar, editar y eliminar proveedores.
-// Los proveedores se manejan con estado local del componente (ListaProveedores),
-// ya que en este sistema no se requiere persistencia.
+// CRUD local de proveedores con estado interno del componente (sin persistencia).
+// Se conecta con: pages/InventarioPage.jsx (lo renderiza); sin stores ni services.
 
 import { useState } from 'react'
 import './ListaProveedores.css'

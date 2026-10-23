@@ -1,13 +1,11 @@
 // Sidebar.jsx
-// Barra lateral de navegación.
-// Muestra los accesos rápidos a las secciones del sistema:
-// Venta, Clientes, Inventario y Reportes.
-// Usa NavLink de react-router-dom para resaltar la sección activa.
+// Barra lateral de navegación con las secciones de la app y el cierre de sesión.
+// Se conecta con: store/useAuthStore.js (usuario y logout) y react-router-dom (navegación).
 
-import { NavLink } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
+import useAuthStore from '../../store/useAuthStore'
 import './Sidebar.css'
 
-// Definición de los enlaces de navegación
 const enlaces = [
   { to: '/', icono: '🧾', label: 'Venta', end: true },
   { to: '/clientes', icono: '👥', label: 'Clientes' },
@@ -16,6 +14,14 @@ const enlaces = [
 ]
 
 const Sidebar = () => {
+  const { usuario, cerrarSesion } = useAuthStore()
+  const navigate = useNavigate()
+
+  const handleCerrarSesion = async () => {
+    await cerrarSesion()
+    navigate('/login', { replace: true })
+  }
+
   return (
     <aside className="sidebar">
       <nav className="sidebar-nav">
@@ -35,12 +41,15 @@ const Sidebar = () => {
       </nav>
 
       <div className="sidebar-footer">
+        {usuario && <span className="sidebar-usuario">{usuario.email}</span>}
+        <button className="sidebar-logout" onClick={handleCerrarSesion}>
+          Cerrar sesión
+        </button>
         <span>Sistema de Facturación</span>
-        <span className="sidebar-version">v1.0.0</span>
+        <span className="sidebar-version">v1.1.0</span>
       </div>
     </aside>
   )
 }
 
 export default Sidebar
-

@@ -1,7 +1,6 @@
 // formatearMoneda.js
-// Utilidad para formatear números como moneda en pesos argentinos (ARS)
-// Convierte un número (ej: 12345.67) en un string legible: $12.345,67
-// Se usa en toda la aplicación para mostrar precios y totales de forma consistente.
+// Formatea números como moneda argentina (ARS), ej: $12.345,67.
+// Se conecta con: ninguna dependencia interna; utilidad exportada para toda la app.
 
 /**
  * Formatea un número como moneda argentina.

@@ -1,62 +1,75 @@
 // useClienteStore.js
-// Store de clientes con Zustand + Supabase.
-// Maneja el catálogo/maestro de clientes (alta, baja, modificación).
-//
-// Diferencia con useCarritoStore:
-//   - useCarritoStore → cliente seleccionado para la venta ACTUAL.
-//   - useClienteStore → el catálogo completo de clientes.
+// Store Zustand de clientes: catálogo maestro con CRUD delegado a los servicios.
+// Se conecta con: services/clienteService.js (Supabase) y store/useEmpresaStore.js (empresa_id).
 
 import { create } from 'zustand'
-import supabase from '../lib/supabase'
+import useEmpresaStore from './useEmpresaStore'
+import {
+  fetchClientes,
+  crearCliente,
+  actualizarCliente,
+  eliminarCliente,
+} from '../services/clienteService'
 
 const useClienteStore = create((set) => ({
+  // Estado
   clientes: [],
+  cargando: false,
+  error: null,
 
-  // Traer todos los clientes desde Supabase
+  // Fetch
   fetchClientes: async () => {
-    const { data, error } = await supabase.from('clientes').select('*')
-    if (error) {
-      console.error('Error al traer clientes:', error)
-      return
+    set({ cargando: true, error: null })
+    try {
+      const data = await fetchClientes()
+      set({ clientes: data })
+    } catch (error) {
+      set({ error: error.message })
+    } finally {
+      set({ cargando: false })
     }
-    set({ clientes: data })
   },
 
-  // Agregar un cliente nuevo
+  // Agregar cliente nuevo
   agregarCliente: async (cliente) => {
-    const { data, error } = await supabase.from('clientes').insert([cliente]).select()
-    if (error) {
-      console.error('Error al agregar cliente:', error)
-      return
+    try {
+      const empresa_id = useEmpresaStore.getState().empresa?.id
+      const nuevo = await crearCliente({ ...cliente, empresa_id })
+      set((state) => ({ clientes: [...state.clientes, nuevo] }))
+      return nuevo
+    } catch (error) {
+      set({ error: error.message })
+      return null
     }
-    set((state) => ({
-      clientes: [...state.clientes, data[0]],
-    }))
-    return data [0]
   },
 
   // Editar un cliente existente
   editarCliente: async (id, datos) => {
-    const { data, error } = await supabase.from('clientes').update(datos).eq('id', id).select()
-    if (error) {
-      console.error('Error al editar cliente:', error)
-      return
+    try {
+      const actualizado = await actualizarCliente(id, datos)
+      set((state) => ({
+        clientes: state.clientes.map((c) =>
+          c.id === id ? { ...c, ...actualizado } : c
+        ),
+      }))
+      return actualizado
+    } catch (error) {
+      set({ error: error.message })
+      return null
     }
-    set((state) => ({
-      clientes: state.clientes.map((c) => (c.id === id ? { ...c, ...data[0] } : c)),
-    }))
   },
 
   // Eliminar un cliente
   eliminarCliente: async (id) => {
-    const { error } = await supabase.from('clientes').delete().eq('id', id)
-    if (error) {
-      console.error('Error al eliminar cliente:', error)
-      return
+    try {
+      await eliminarCliente(id)
+      set((state) => ({
+        clientes: state.clientes.filter((c) => c.id !== id),
+      }))
+    } catch (error) {
+      set({ error: error.message })
+      return null
     }
-    set((state) => ({
-      clientes: state.clientes.filter((c) => c.id !== id),
-    }))
   },
 }))
 

@@ -1,5 +1,9 @@
+// FormProducto.jsx
+// Formulario de alta/edición de producto (nombre, precio, categoría, stock y código).
+// Se conecta con: store/useProductoStore.js (agregarProducto y editarProducto).
+
 import { useState } from 'react'
-import useProductoStore from '../../../src/store/useProductoStore'
+import useProductoStore from '../../store/useProductoStore'
 import './FormProducto.css'
 
 const FormProducto = ({ producto, onCerrar }) => {

@@ -1,3 +1,7 @@
+// ListaProductos.jsx
+// Tabla de productos con alta, edición y eliminación a través de FormProducto.
+// Se conecta con: store/useProductoStore.js (productos y acciones) y components/inventario/FormProducto.jsx.
+
 import useProductoStore from "../../store/useProductoStore";
 import "./ListaProductos.css";
 import { useState, useEffect } from "react";
@@ -8,7 +12,7 @@ const { productos, eliminarProducto, fetchProductos } = useProductoStore();
 
 useEffect (() => {
     fetchProductos();
-}, []);
+}, [fetchProductos]);
 
 const [mostrarForm, setMostrarForm] = useState(false);
 const [productoEditar, setProductoEditar] = useState(null);

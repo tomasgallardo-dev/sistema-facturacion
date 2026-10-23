@@ -59,6 +59,32 @@
   font-size: 11px;
 }
 
+.sidebar-usuario {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-logout {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  margin-bottom: 8px;
+  transition: all 0.15s;
+}
+
+.sidebar-logout:hover {
+  background: #dc2626;
+  color: white;
+}
+
 .sidebar-version {
   font-size: 10px;
 }

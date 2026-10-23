@@ -1,3 +1,6 @@
+// clientesIniciales.js
+// Datos seed históricos de clientes de la demo; ya no los llama ningún archivo.
+
 const clientesIniciales = [
     {
         id: 1,

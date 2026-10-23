@@ -22,3 +22,17 @@
   padding: 20px;
 }
 
+.reportes-page {
+  padding: 20px;
+}
+
+/* Estado de carga mientras se inicializa la sesión */
+.auth-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #64748b;
+  font-size: 14px;
+}
+

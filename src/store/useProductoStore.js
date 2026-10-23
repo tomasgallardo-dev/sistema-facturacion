@@ -1,89 +1,93 @@
+// useProductoStore.js
+// Store Zustand de productos: estado en memoria y acciones de CRUD/stock delegadas a los servicios.
+// Se conecta con: services/productoService.js (Supabase) y store/useEmpresaStore.js (empresa_id).
+
 import { create } from 'zustand'
-import supabase from '../lib/supabase'
+import useEmpresaStore from './useEmpresaStore'
+import {
+  fetchProductos,
+  crearProducto,
+  actualizarProducto,
+  eliminarProducto,
+  descontarStock,
+} from '../services/productoService'
 
 const useProductoStore = create((set) => ({
   // Estado
   productos: [],
+  cargando: false,
+  error: null,
 
   // Fetch
   fetchProductos: async () => {
-    const { data, error } = await supabase.from('productos').select('*');
-    if (error) {
-      console.error('Error al obtener productos:', error);
-      return null;
+    set({ cargando: true, error: null })
+    try {
+      const data = await fetchProductos()
+      set({ productos: data })
+    } catch (error) {
+      set({ error: error.message })
+    } finally {
+      set({ cargando: false })
     }
-    set({ productos: data });
   },
-
 
   // Agregar producto nuevo
   agregarProducto: async (producto) => {
-    const { data, error } = await 
-    supabase.from('productos')
-    .insert([producto])
-    .select();
-
-    if (error) {
-      console.error('Error al agregar producto:', error);
-      return null;
+    try {
+      const empresa_id = useEmpresaStore.getState().empresa?.id
+      const nuevo = await crearProducto({ ...producto, empresa_id })
+      set((state) => ({ productos: [...state.productos, nuevo] }))
+      return nuevo
+    } catch (error) {
+      set({ error: error.message })
+      return null
     }
-    set((state) => ({
-      productos: [
-        ...state.productos,
-        { ...data[0] }
-      ]
-    }));
   },
 
   // Editar producto existente
   editarProducto: async (id, datos) => {
-    const { data, error } = await
-    supabase.from('productos')
-    .update(datos)
-    .eq('id', id)
-    .select();
-
-    if (error) {
-      console.error('Error al editar producto:', error);
-      return null;
+    try {
+      const actualizado = await actualizarProducto(id, datos)
+      set((state) => ({
+        productos: state.productos.map((p) =>
+          p.id === id ? { ...p, ...actualizado } : p
+        ),
+      }))
+      return actualizado
+    } catch (error) {
+      set({ error: error.message })
+      return null
     }
-    set((state) => ({
-      productos: state.productos.map((p) =>
-        p.id === id ? { ...p, ...data[0] } : p
-      )
-    }));
   },
 
   // Eliminar producto
   eliminarProducto: async (id) => {
-    const { error } = await supabase.from('productos').delete().eq('id', id);
-    if (error) {
-      console.error('Error al eliminar producto:', error);
-      return null;
+    try {
+      await eliminarProducto(id)
+      set((state) => ({
+        productos: state.productos.filter((p) => p.id !== id),
+      }))
+    } catch (error) {
+      set({ error: error.message })
+      return null
     }
-    set((state) => ({
-      productos: state.productos.filter((p) => p.id !== id)
-    }));
   },
 
-  // Actualizar stock
-  actualizarStock: async (id, cantidad) => {
-    const { data, error } = await
-    supabase.from('productos')
-    .update({ stock: cantidad })
-    .eq('id', id)
-    .select();
-
-    if (error) {
-      console.error('Error al actualizar stock:', error);
-      return null;
+  // Descontar stock tras una venta (verifica disponibilidad en la DB)
+  descontarStock: async (id, cantidad) => {
+    try {
+      const actualizado = await descontarStock(id, cantidad)
+      set((state) => ({
+        productos: state.productos.map((p) =>
+          p.id === id ? { ...p, stock: actualizado.stock } : p
+        ),
+      }))
+      return actualizado
+    } catch (error) {
+      set({ error: error.message })
+      throw error
     }
-    set((state) => ({
-      productos: state.productos.map((p) =>
-        p.id === id ? { ...p, stock: data[0].stock } : p
-      )
-    }));
-  }
+  },
 }))
 
 export default useProductoStore

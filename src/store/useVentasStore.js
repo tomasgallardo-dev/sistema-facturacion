@@ -1,17 +1,104 @@
 // useVentasStore.js
-// Guarda el historial de todas las ventas finalizadas
-// Una venta se agrega cuando el usuario clickea "Finalizar y generar factura"
-// A diferencia de useVentaStore (sin s) que maneja la venta en curso,
-// este store acumula todas las ventas del día para los reportes
-import { create } from "zustand"
+// ÚNICA fuente de verdad del historial de ventas finalizadas.
+// Desde F3 las ventas VIVEN en Supabase (ventaService), pero el store
+// mantiene la copia en memoria para que los reportes (dashboard,
+// gráfico, cierre de caja, exportación) funcionen igual que antes.
+// Se conecta con: services/ventaService.js (guardarVenta, fetchVentas).
 
-const useVentasStore = create((set) => ({
-    ventas: [],
+import { create } from 'zustand'
+import { guardarVenta, fetchVentas } from '../services/ventaService'
 
-    agregarVenta: (venta) => set((state) => ({
-        ventas: [...state.ventas, venta]
+const useVentasStore = create((set, get) => ({
+  // Historial de ventas finalizadas
+  ventas: [],
+  cargando: false,
+  error: null,
+
+  // Llena el historial desde Supabase (se llama al entrar a reportes).
+  fetchVentasDB: async () => {
+    set({ cargando: true, error: null })
+    try {
+      const ventas = await fetchVentas()
+      set({ ventas })
+    } catch (error) {
+      set({ error: error.message })
+    } finally {
+      set({ cargando: false })
+    }
+  },
+
+  // Guarda la venta en Supabase de forma atómica (número secuencial +
+  // stock verificado en la DB). Devuelve la fila guardada.
+  registrarVenta: async (datos) => {
+    try {
+      return await guardarVenta(datos)
+    } catch (error) {
+      set({ error: error.message })
+      throw error
+    }
+  },
+
+  // Agregar una venta al historial en memoria (se usa tras registrar).
+  agregarVenta: (venta) =>
+    set((state) => ({
+      ventas: [...state.ventas, venta],
     })),
-    limpiarVentas: () => set ({ ventas: [] })
+
+  // Eliminar todas las ventas de la memoria (no toca la DB).
+  limpiarVentas: () => set({ ventas: [] }),
+
+  // ---- SELECTORES (métricas derivadas) ----
+
+  // Total de ingresos de todas las ventas
+  totalIngresos: () =>
+    get().ventas.reduce((acc, v) => acc + (v.totales?.total || 0), 0),
+
+  // Cantidad total de ventas realizadas
+  totalVentas: () => get().ventas.length,
+
+  // Total de items vendidos (suma de cantidades)
+  totalItemsVendidos: () =>
+    get().ventas.reduce(
+      (acc, v) =>
+        acc +
+        (v.items || []).reduce((sum, item) => sum + (item.cantidad || 0), 0),
+      0
+    ),
+
+  // Promedio de venta por ticket
+  ticketPromedio: () => {
+    const totalVentas = get().totalVentas()
+    if (totalVentas === 0) return 0
+    return get().totalIngresos() / totalVentas
+  },
+
+  // Ventas agrupadas por fecha: [{ fecha, total, cantidad }]
+  ventasPorDia: () => {
+    const mapa = {}
+    get().ventas.forEach((v) => {
+      const fecha = v.fecha || 'Sin fecha'
+      if (!mapa[fecha]) {
+        mapa[fecha] = { fecha, total: 0, cantidad: 0 }
+      }
+      mapa[fecha].total += v.totales?.total || 0
+      mapa[fecha].cantidad += 1
+    })
+    return Object.values(mapa)
+  },
+
+  // Ventas agrupadas por medio de pago: [{ medioPago, total, cantidad }]
+  ventasPorMedioPago: () => {
+    const mapa = {}
+    get().ventas.forEach((v) => {
+      const medio = v.medioPago || 'efectivo'
+      if (!mapa[medio]) {
+        mapa[medio] = { medioPago: medio, total: 0, cantidad: 0 }
+      }
+      mapa[medio].total += v.totales?.total || 0
+      mapa[medio].cantidad += 1
+    })
+    return Object.values(mapa)
+  },
 }))
 
-export default useVentasStore;
+export default useVentasStore

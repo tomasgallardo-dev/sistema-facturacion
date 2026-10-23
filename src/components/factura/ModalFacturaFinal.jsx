@@ -1,15 +1,12 @@
 // ModalFacturaFinal.jsx
-// Modal que se muestra al finalizar una venta.
-// Recibe el objeto "factura" completo (con items, cliente, totales, numero...)
-// y permite:
-//   - Previsualizar el PDF generado.
-//   - Descargar el PDF con el nombre de la factura.
+// Modal mostrado al terminar la venta: previsualiza y descarga el PDF de la factura generada.
+// Se conecta con: components/factura/FacturaPDF.jsx (documento) y @react-pdf/renderer (vista y descarga).
 
 import { PDFDownloadLink, PDFViewer } from "@react-pdf/renderer";
 import FacturaPDF from "./FacturaPDF";
 import "./ModalFacturaFinal.css";
 
-const ModalFacturaFinal = ({ items, cliente, totales, onCerrar, medioPago }) => {
+const ModalFacturaFinal = ({ factura, onCerrar }) => {
   return (
     <div className="modal-overlay">
       <div className="modal-contenido">
@@ -22,7 +19,7 @@ const ModalFacturaFinal = ({ items, cliente, totales, onCerrar, medioPago }) => 
 
         <div className="modal-preview">
           <PDFViewer width="100%" height="100%" showToolbar={false}>
-            <FacturaPDF items={items} cliente={cliente} totales={totales} />
+            <FacturaPDF factura={factura} />
           </PDFViewer>
         </div>
 
@@ -31,10 +28,8 @@ const ModalFacturaFinal = ({ items, cliente, totales, onCerrar, medioPago }) => 
             Cerrar
           </button>
           <PDFDownloadLink
-            document={
-              <FacturaPDF items={items} cliente={cliente} totales={totales} />
-            }
-            fileName={`factura-${Date.now()}.pdf`}
+            document={<FacturaPDF factura={factura} />}
+            fileName={`factura-${factura.numero}.pdf`}
             className="btn-descargar"
           >
             Descargar PDF

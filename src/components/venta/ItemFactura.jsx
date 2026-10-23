@@ -1,8 +1,12 @@
-import useCarritoStore from '../../../src/store/useCarritoStore'
+// ItemFactura.jsx
+// Fila del carrito: muestra un item con cantidad, subtotal y controles de sumar/restar/eliminar.
+// Se conecta con: store/useVentaStore.js (agregarItem, restarItem y eliminarItem).
+
+import useVentaStore from '../../store/useVentaStore'
 import './ItemFactura.css'
 
-const ItemFactura = ({item}) => {
-    const { agregarItem, restarItem, eliminarItem } = useCarritoStore()
+const ItemFactura = ({ item }) => {
+    const { agregarItem, restarItem, eliminarItem } = useVentaStore()
 
     return (
         <div className="item-factura">

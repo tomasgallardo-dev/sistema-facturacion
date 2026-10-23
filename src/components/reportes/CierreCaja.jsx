@@ -1,12 +1,9 @@
 // CierreCaja.jsx
-// Componente de cierre de caja.
-// Muestra un resumen del día:
-//   - Total de ingresos por medio de pago.
-//   - Total general de ventas.
-//   - Botón para "cerrar la caja" (reinicia el contador y muestra resumen).
+// Resumen del día y cierre de caja: totales por medio de pago y ticket de cierre.
+// Se conecta con: hooks/useReportes.js (datos calculados desde useVentasStore).
 
 import { useState } from 'react'
-import useReportes from '../../../src/hooks/useReportes'
+import useReportes from '../../hooks/useReportes'
 import './CierreCaja.css'
 
 // Etiquetas legibles para los medios de pago

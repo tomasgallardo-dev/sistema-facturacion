@@ -1,16 +1,17 @@
 // InventarioPage.jsx
-// Página de inventario.
-// Muestra las alertas de stock bajo, la lista de productos (CRUD completo)
-// y la lista de proveedores.
+// Página de inventario: alertas de stock bajo, CRUD de productos y listado de proveedores.
+// Se conecta con: components/inventario/AlertaStockBajo.jsx, ListaProductos.jsx y ListaProveedores.jsx.
 
 import ListaProductos from '../components/inventario/ListaProductos'
 import AlertaStockBajo from '../components/inventario/AlertaStockBajo'
+import ListaProveedores from '../components/inventario/ListaProveedores'
 
 const InventarioPage = () => {
   return (
     <div className="inventario">
       <AlertaStockBajo />
       <ListaProductos />
+      <ListaProveedores />
     </div>
   )
 }

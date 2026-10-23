@@ -1,4 +1,9 @@
+// FacturaPDF.jsx
+// Documento PDF (react-pdf) de la factura: cliente, items, totales y empresa emisora.
+// Se conecta con: lib/config.js (labels de medio de pago) y components/factura/ModalFacturaFinal.jsx (lo muestra y descarga).
+
 import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
+import CONFIG from "../../lib/config";
 
 const styles = StyleSheet.create({
   page: {
@@ -157,15 +162,8 @@ const styles = StyleSheet.create({
   },
 });
 
-const MEDIO_PAGO_LABELS = {
-  efectivo: 'Efectivo',
-  tarjeta: 'Tarjeta',
-  transferencia: 'Transferencia',
-}
-
-const FacturaPDF = ({ items, cliente, totales, medioPago }) => {
-  const fecha = new Date().toLocaleDateString('es-AR')
-  const numero = String(Date.now()).slice(-6)
+const FacturaPDF = ({ factura }) => {
+  const { numero, fecha, items, cliente, totales, medioPago, empresa } = factura
 
   return (
     <Document>
@@ -173,9 +171,9 @@ const FacturaPDF = ({ items, cliente, totales, medioPago }) => {
 
         <View style={styles.header}>
           <View>
-            <Text style={styles.empresa}>Supermercado JS</Text>
-            <Text style={styles.empresaSubtitulo}>CUIT: 30-12345678-9</Text>
-            <Text style={styles.empresaSubtitulo}>Corrientes, Argentina</Text>
+            <Text style={styles.empresa}>{empresa.nombre}</Text>
+            <Text style={styles.empresaSubtitulo}>CUIT: {empresa.cuit}</Text>
+            <Text style={styles.empresaSubtitulo}>{empresa.direccion}</Text>
           </View>
           <View style={styles.facturaInfo}>
             <Text style={styles.facturaTipo}>
@@ -238,7 +236,7 @@ const FacturaPDF = ({ items, cliente, totales, medioPago }) => {
 
         <View style={styles.pagoSection}>
           <Text style={styles.pagoTexto}>
-            Medio de pago: {MEDIO_PAGO_LABELS[medioPago] || medioPago || 'Efectivo'}
+            Medio de pago: {CONFIG.medioPagoLabels[medioPago] || medioPago || 'Efectivo'}
           </Text>
         </View>
 
@@ -250,13 +248,13 @@ const FacturaPDF = ({ items, cliente, totales, medioPago }) => {
             </Text>
           </View>
           <View style={styles.totalRow}>
-            <Text style={styles.totalLabel}>Descuento 10%</Text>
+            <Text style={styles.totalLabel}>Descuento</Text>
             <Text style={styles.descuentoValor}>
               -${totales.descuento.toLocaleString('es-AR')}
             </Text>
           </View>
           <View style={styles.totalRow}>
-            <Text style={styles.totalLabel}>IVA 21%</Text>
+            <Text style={styles.totalLabel}>IVA</Text>
             <Text style={styles.totalValor}>
               ${totales.iva.toLocaleString('es-AR')}
             </Text>
@@ -270,7 +268,7 @@ const FacturaPDF = ({ items, cliente, totales, medioPago }) => {
         </View>
 
         <Text style={styles.footer}>
-          Supermercado JS — Corrientes, Argentina —
+          {empresa.nombre} — {empresa.direccion} —
           Este comprobante no tiene validez fiscal
         </Text>
 

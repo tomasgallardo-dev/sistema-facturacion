@@ -1,17 +1,21 @@
-const IVA = 0.21
-const DESCUENTO = 0.10
+// calcularTotales.js
+// Calcula subtotal, descuento, IVA y total de los items del carrito.
+// Se conecta con: lib/config.js (porcentajes por defecto) y components/venta/PanelFactura.jsx.
 
-const calcularTotales = (items) => {
-    const subtotal = items.reduce (
-        (acumulado, item) => acumulado + item.precio * item.cantidad, 0
-    )
+import CONFIG from '../lib/config'
 
-    const descuento = subtotal* DESCUENTO
-    const baseConDescuento = subtotal - descuento
-    const iva = baseConDescuento * IVA
-    const total = baseConDescuento + iva
+// config = { iva, descuento } desde la empresa logueada (fallback CONFIG).
+const calcularTotales = (items, config = CONFIG) => {
+  const subtotal = items.reduce(
+    (acumulado, item) => acumulado + item.precio * item.cantidad, 0
+  )
 
-    return { subtotal, descuento, iva, total }
+  const descuento = subtotal * config.descuento
+  const baseConDescuento = subtotal - descuento
+  const iva = baseConDescuento * config.iva
+  const total = baseConDescuento + iva
+
+  return { subtotal, descuento, iva, total }
 }
 
 export default calcularTotales
