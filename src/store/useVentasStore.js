@@ -44,21 +44,28 @@ const useVentasStore = create((set, get) => ({
       ventas: [...state.ventas, venta],
     })),
 
-  // Eliminar todas las ventas de la memoria (no toca la DB).
-  limpiarVentas: () => set({ ventas: [] }),
+  // Ventas registradas hoy (fecha local de Argentina).
+  ventasDelDia: () => {
+    const hoy = new Date().toLocaleDateString('es-AR', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    })
+    return get().ventas.filter((v) => v.fecha === hoy)
+  },
 
   // ---- SELECTORES (métricas derivadas) ----
 
-  // Total de ingresos de todas las ventas
-  totalIngresos: () =>
-    get().ventas.reduce((acc, v) => acc + (v.totales?.total || 0), 0),
+  // Total de ingresos de una lista de ventas (por defecto, todo el historial)
+  totalIngresos: (ventas = get().ventas) =>
+    ventas.reduce((acc, v) => acc + (v.totales?.total || 0), 0),
 
   // Cantidad total de ventas realizadas
-  totalVentas: () => get().ventas.length,
+  totalVentas: (ventas = get().ventas) => ventas.length,
 
   // Total de items vendidos (suma de cantidades)
-  totalItemsVendidos: () =>
-    get().ventas.reduce(
+  totalItemsVendidos: (ventas = get().ventas) =>
+    ventas.reduce(
       (acc, v) =>
         acc +
         (v.items || []).reduce((sum, item) => sum + (item.cantidad || 0), 0),
@@ -66,16 +73,16 @@ const useVentasStore = create((set, get) => ({
     ),
 
   // Promedio de venta por ticket
-  ticketPromedio: () => {
-    const totalVentas = get().totalVentas()
-    if (totalVentas === 0) return 0
-    return get().totalIngresos() / totalVentas
+  ticketPromedio: (ventas = get().ventas) => {
+    const cantidad = ventas.length
+    if (cantidad === 0) return 0
+    return get().totalIngresos(ventas) / cantidad
   },
 
   // Ventas agrupadas por fecha: [{ fecha, total, cantidad }]
-  ventasPorDia: () => {
+  ventasPorDia: (ventas = get().ventas) => {
     const mapa = {}
-    get().ventas.forEach((v) => {
+    ventas.forEach((v) => {
       const fecha = v.fecha || 'Sin fecha'
       if (!mapa[fecha]) {
         mapa[fecha] = { fecha, total: 0, cantidad: 0 }
@@ -87,9 +94,9 @@ const useVentasStore = create((set, get) => ({
   },
 
   // Ventas agrupadas por medio de pago: [{ medioPago, total, cantidad }]
-  ventasPorMedioPago: () => {
+  ventasPorMedioPago: (ventas = get().ventas) => {
     const mapa = {}
-    get().ventas.forEach((v) => {
+    ventas.forEach((v) => {
       const medio = v.medioPago || 'efectivo'
       if (!mapa[medio]) {
         mapa[medio] = { medioPago: medio, total: 0, cantidad: 0 }

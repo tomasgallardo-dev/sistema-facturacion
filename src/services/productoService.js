@@ -29,29 +29,5 @@ export const eliminarProducto = async (id) => {
   if (error) throw new Error(`Error al eliminar producto: ${error.message}`)
 }
 
-// Descuenta stock de forma SEGURA:
-//   1. Lee el stock actual desde la base (no confía en el estado del carrito).
-//   2. Verifica que alcance para la cantidad vendida.
-//   3. Recién entonces descuenta y devuelve el producto actualizado.
-export const descontarStock = async (id, cantidad) => {
-  if (cantidad <= 0) throw new Error('Cantidad inválida')
-
-  const { data: producto, error } = await supabase
-    .from(TABLA)
-    .select('stock')
-    .eq('id', id)
-    .single()
-  if (error) throw new Error(`Error al leer stock: ${error.message}`)
-
-  const nuevoStock = producto.stock - cantidad
-  if (nuevoStock < 0) throw new Error('Stock insuficiente')
-
-  const { data, error: updateError } = await supabase
-    .from(TABLA)
-    .update({ stock: nuevoStock })
-    .eq('id', id)
-    .select()
-  if (updateError) throw new Error(`Error al actualizar stock: ${updateError.message}`)
-
-  return data[0]
-}
+// El descuento de stock NO vive acá: lo hace registrar_venta() en Supabase,
+// dentro de la misma transacción que guarda la venta.

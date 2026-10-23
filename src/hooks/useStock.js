@@ -1,13 +1,9 @@
 // useStock.js
-// Hook de stock: verifica disponibilidad de los items y descuenta stock al finalizar la venta.
-// Se conecta con: store/useProductoStore.js (descontarStock contra Supabase) y components/venta/PanelFactura.jsx.
-
-import useProductoStore from '../store/useProductoStore'
+// Hook de stock: verifica disponibilidad antes de enviar la venta.
+// El descuento real lo hace registrar_venta() en Supabase, de forma atómica.
+// Se conecta con: components/venta/PanelFactura.jsx.
 
 const useStock = () => {
-  // Accedemos a la acción de descuento del store (verifica en la DB)
-  const descontarStockDelStore = useProductoStore((s) => s.descontarStock)
-
   /**
    * Verifica si un producto tiene stock suficiente para la cantidad pedida.
    * @param {Object} producto - El producto a verificar.
@@ -16,16 +12,6 @@ const useStock = () => {
    */
   const verificarStock = (producto, cantidad = 1) => {
     return producto.stock >= cantidad
-  }
-
-  /**
-   * Descuenta el stock de una lista de items vendidos (secuencial).
-   * @param {Array} items - Items de la venta [{ id, cantidad, ... }].
-   */
-  const descontarStock = async (items) => {
-    for (const item of items) {
-      await descontarStockDelStore(item.id, item.cantidad)
-    }
   }
 
   /**
@@ -39,7 +25,6 @@ const useStock = () => {
 
   return {
     verificarStock,
-    descontarStock,
     verificarStockVenta,
   }
 }

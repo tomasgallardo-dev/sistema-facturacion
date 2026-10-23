@@ -4,7 +4,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: calc(100vh - 56px);
+  min-height: 100vh;
   background-color: #f1f5f9;
   padding: 20px;
 }

@@ -51,11 +51,28 @@ const PanelFactura = () => {
       // + descuento de stock verificado (todo en una transacción).
       const ventaGuardada = await registrarVenta({ items, cliente, totales, medioPago })
 
-      // Factura para el PDF: usamos el NÚMERO real que generó la DB.
+      // La DB es la fuente de verdad: usa sus totales y su detalle real.
+      const totalesGuardados = {
+        subtotal: Number(ventaGuardada.subtotal ?? totales.subtotal),
+        descuento: Number(ventaGuardada.descuento ?? totales.descuento),
+        iva: Number(ventaGuardada.iva ?? totales.iva),
+        total: Number(ventaGuardada.total ?? totales.total),
+      }
+
+      const itemsGuardados =
+        Array.isArray(ventaGuardada.items) && ventaGuardada.items.length > 0
+          ? ventaGuardada.items.map((item) => ({
+              ...item,
+              precio: Number(item.precio),
+              cantidad: Number(item.cantidad),
+            }))
+          : items
+
+      // Factura para el PDF: usamos el número real que generó la DB.
       const nuevaFactura = crearFactura({
-        items,
+        items: itemsGuardados,
         cliente,
-        totales,
+        totales: totalesGuardados,
         medioPago,
         numero: ventaGuardada.numero,
       })

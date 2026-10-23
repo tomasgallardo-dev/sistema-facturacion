@@ -2,7 +2,7 @@
 // Hook que arma el objeto completo de la factura: número, fecha, cliente, items, totales y empresa.
 // Se conecta con: utils/generarNumeroFactura.js, lib/config.js, store/useEmpresaStore.js y components/venta/PanelFactura.jsx.
 
-import { useCallback } from 'react'
+import { useCallback, useMemo } from 'react'
 import generarNumeroFactura from '../utils/generarNumeroFactura'
 import CONFIG from '../lib/config'
 import useEmpresaStore from '../store/useEmpresaStore'
@@ -11,11 +11,11 @@ const useFactura = () => {
   // Empresa del usuario logueado: sus datos van impresos en el PDF.
   const empresa = useEmpresaStore((s) => s.empresa)
 
-  const fechaActual = new Date().toLocaleDateString('es-AR', {
+  const fechaActual = useMemo(() => new Date().toLocaleDateString('es-AR', {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
-  })
+  }), [])
 
   /**
    * Construye el objeto completo de una factura.

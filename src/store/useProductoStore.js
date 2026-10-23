@@ -9,7 +9,6 @@ import {
   crearProducto,
   actualizarProducto,
   eliminarProducto,
-  descontarStock,
 } from '../services/productoService'
 
 const useProductoStore = create((set) => ({
@@ -73,21 +72,6 @@ const useProductoStore = create((set) => ({
     }
   },
 
-  // Descontar stock tras una venta (verifica disponibilidad en la DB)
-  descontarStock: async (id, cantidad) => {
-    try {
-      const actualizado = await descontarStock(id, cantidad)
-      set((state) => ({
-        productos: state.productos.map((p) =>
-          p.id === id ? { ...p, stock: actualizado.stock } : p
-        ),
-      }))
-      return actualizado
-    } catch (error) {
-      set({ error: error.message })
-      throw error
-    }
-  },
 }))
 
 export default useProductoStore

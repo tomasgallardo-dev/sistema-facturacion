@@ -1,12 +1,11 @@
 // App.jsx
 // Componente principal: inicializa la sesión, carga la empresa del usuario y define las rutas.
-// Se conecta con: store/useAuthStore.js, store/useEmpresaStore.js, pages/*, components/layout/* y components/auth/ProtectedRoute.jsx.
+// Se conecta con: store/useAuthStore.js, store/useEmpresaStore.js, pages/* y components/layout/*.
 
 import { useEffect } from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Header from './components/layout/Header'
 import Sidebar from './components/layout/Sidebar'
-import ProtectedRoute from './components/auth/ProtectedRoute'
 import LoginPage from './pages/LoginPage'
 import VentaPage from './pages/VentaPage'
 import ClientesPage from './pages/ClientesPage'
@@ -38,69 +37,65 @@ const App = () => {
     }
   }, [sesionInicializada, usuario, empresa, empresaCargando, empresaError, cargarEmpresa])
 
-  // Sin sesión → se muestra el layout (solo /login). Con sesión, esperamos
-  // la empresa antes de abrir las páginas.
-  const mostrarApp = !usuario || (empresa !== null && !empresaCargando)
+  // Mientras se resuelve la sesión, no se monta ningún layout privado.
+  if (!sesionInicializada) {
+    return (
+      <div className="app-loading-full">
+        <div className="auth-loading">Cargando...</div>
+      </div>
+    )
+  }
+
+  // Sin sesión solo existe el login: el shell privado no se monta.
+  if (!usuario) {
+    return (
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="*" element={<Navigate to="/login" replace />} />
+        </Routes>
+      </BrowserRouter>
+    )
+  }
+
+  // Con sesión pero sin empresa todavía, mostramos una pantalla de carga.
+  if (!empresa) {
+    return (
+      <div className="app-loading-full">
+        <div className="auth-loading">
+          <p>
+            {empresaError
+              ? `Error al preparar el negocio: ${empresaError}`
+              : 'Cargando negocio...'}
+          </p>
+          {empresaError && (
+            <button className="auth-retry" onClick={cargarEmpresa}>
+              Reintentar
+            </button>
+          )}
+        </div>
+      </div>
+    )
+  }
 
   return (
     <BrowserRouter>
-      <Header />
-
-      {!mostrarApp && (
-        <div className="app-layout">
-          <main className="app-contenido">
-            <div className="auth-loading">
-              {empresaError
-                ? `Error al preparar el negocio: ${empresaError}`
-                : 'Cargando negocio...'}
-            </div>
-          </main>
-        </div>
-      )}
-
-      {mostrarApp && (
+      <div className="app-shell">
+        <Header />
         <div className="app-layout">
           <Sidebar />
           <main className="app-contenido">
             <Routes>
-              <Route path="/login" element={<LoginPage />} />
-
-              <Route
-                path="/"
-                element={
-                  <ProtectedRoute>
-                    <VentaPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/clientes"
-                element={
-                  <ProtectedRoute>
-                    <ClientesPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/inventario"
-                element={
-                  <ProtectedRoute>
-                    <InventarioPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/reportes"
-                element={
-                  <ProtectedRoute>
-                    <ReportesPage />
-                  </ProtectedRoute>
-                }
-              />
+              <Route path="/" element={<VentaPage />} />
+              <Route path="/clientes" element={<ClientesPage />} />
+              <Route path="/inventario" element={<InventarioPage />} />
+              <Route path="/reportes" element={<ReportesPage />} />
+              <Route path="/login" element={<Navigate to="/" replace />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>
         </div>
-      )}
+      </div>
     </BrowserRouter>
   )
 }

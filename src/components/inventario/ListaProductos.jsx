@@ -3,12 +3,15 @@
 // Se conecta con: store/useProductoStore.js (productos y acciones) y components/inventario/FormProducto.jsx.
 
 import useProductoStore from "../../store/useProductoStore";
+import useEmpresaStore from "../../store/useEmpresaStore";
+import CONFIG from "../../lib/config";
 import "./ListaProductos.css";
 import { useState, useEffect } from "react";
 import FormProducto from "./FormProducto";
 
 const ListaProductos = () => {
 const { productos, eliminarProducto, fetchProductos } = useProductoStore();
+const umbralStockBajo = useEmpresaStore((s) => s.empresa?.stockBajo ?? CONFIG.stockBajo);
 
 useEffect (() => {
     fetchProductos();
@@ -48,10 +51,10 @@ const [productoEditar, setProductoEditar] = useState(null);
                         {producto.stock === 0 && (
                             <span className="sin-stock">🔴 Sin stock</span>
                         )}
-                        {producto.stock > 0 && producto.stock <= 3 && (
+                        {producto.stock > 0 && producto.stock <= umbralStockBajo && (
                             <span className="stock-bajo">⚠️ {producto.stock}</span>
                         )}
-                        {producto.stock > 3 && producto.stock}
+                        {producto.stock > umbralStockBajo && producto.stock}
                         </td>
                         <td>
                             <button

@@ -67,8 +67,17 @@ const CierreCaja = () => {
         </div>
 
         <p className="cierre-aviso">
-          La caja ya fue cerrada. Reiniciá la aplicación para empezar un día nuevo.
+          El cierre quedó registrado. Las ventas siguen guardadas en el reporte.
         </p>
+        <button
+          className="btn-cerrar-caja"
+          onClick={() => {
+            setCajaCerrada(false)
+            setResumen(null)
+          }}
+        >
+          Nuevo cierre
+        </button>
       </div>
     )
   }
